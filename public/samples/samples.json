@@ -1,0 +1,42 @@
+[
+  {
+    "id": "spanish",
+    "name": "Spanish (Español)",
+    "flag": "🇪🇸",
+    "lang": "es",
+    "text": "Hola a todos, bienvenidos a nuestra aplicación. Hoy aprenderemos a transcribir audio y convertirlo a un inglés perfecto.",
+    "filename": "spanish_sample.mp3"
+  },
+  {
+    "id": "french",
+    "name": "French (Français)",
+    "flag": "🇫🇷",
+    "lang": "fr",
+    "text": "Bonjour tout le monde, j'espère que vous passez une merveilleuse journée. L'intelligence artificielle révolutionne la communication.",
+    "filename": "french_sample.mp3"
+  },
+  {
+    "id": "german",
+    "name": "German (Deutsch)",
+    "flag": "🇩🇪",
+    "lang": "de",
+    "text": "Guten Tag, künstliche Intelligenz verändert die Art und Weise, wie wir Sprachen weltweit lernen und verstehen.",
+    "filename": "german_sample.mp3"
+  },
+  {
+    "id": "hindi",
+    "name": "Hindi (हिंदी)",
+    "flag": "🇮🇳",
+    "lang": "hi",
+    "text": "नमस्ते दोस्तों, आधुनिक तकनीक में आपका स्वागत है। अब आप किसी भी आवाज़ को अंग्रेज़ी में आसानी से बदल सकते हैं।",
+    "filename": "hindi_sample.mp3"
+  },
+  {
+    "id": "japanese",
+    "name": "Japanese (日本語)",
+    "flag": "🇯🇵",
+    "lang": "ja",
+    "text": "こんにちは、音声認識と人工知能の未来へようこそ。言語の壁を越えて世界と繋がりましょう。",
+    "filename": "japanese_sample.mp3"
+  }
+]

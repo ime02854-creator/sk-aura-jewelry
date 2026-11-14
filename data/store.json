@@ -1,0 +1,939 @@
+{
+  "owner": {
+    "email": "owner@skaura.com",
+    "passwordHash": "4eaee23a4bb993ff0b4357c5ff98d17adb44a84997041faa82b51f7426e2918e7d932a0a74b71de7be872d62d251155ab346a13bde1c9fd9521d57d91ff0cad3",
+    "salt": "b88cdf1b78980e44ac93849d452e0900",
+    "twoFactorEnabled": false,
+    "twoFactorCode": null,
+    "twoFactorExpires": null,
+    "resetToken": null,
+    "resetExpires": null,
+    "failedAttempts": 0,
+    "lockoutUntil": null,
+    "sessions": [
+      {
+        "token": "79a96c4fb3308882645a49834cb7a7bf5b4dcf10dfe18907c143d7256e8911a6",
+        "createdAt": 1793967437983,
+        "expiresAt": 1796559437983,
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+        "ip": "::1"
+      }
+    ]
+  },
+  "settings": {
+    "storeName": "SK Aura Jewelry",
+    "heroTagline": "Handcrafted Everyday Luxury & Anti-Tarnish Gold Jewellery",
+    "announcementBar": "wadssa",
+    "announcementEnabled": true,
+    "announcementTheme": "cream",
+    "announcementCustomBg": "#c5a059",
+    "announcementCustomText": "#1a1a1a",
+    "shippingFee": 150,
+    "freeShippingThreshold": 1500,
+    "lowStockThreshold": 3,
+    "whatsappNumber": "+923001234567",
+    "instagramLink": "https://instagram.com/skaura.jewelry",
+    "aboutText": "SK Aura Jewelry creates timeless, waterproof, hypoallergenic everyday jewelry crafted with radiant 18K gold plating. Designed for effortless stacking, lasting shine, and daily elegance.",
+    "codEnabled": true,
+    "bankDepositEnabled": true,
+    "bankDetails": {
+      "bankName": "Meezan Bank Ltd",
+      "accountTitle": "SK Aura Jewelry",
+      "accountNumber": "0101-0203040506",
+      "iban": "PK00MEZN01010203040506",
+      "instructions": "Please transfer the exact amount and send screenshot of payment receipt with your Order ID to our WhatsApp."
+    }
+  },
+  "products": [
+    {
+      "id": "prod_1",
+      "name": "Aura Herringbone Chain Bracelet",
+      "description": "Sleek 18k gold-plated flat herringbone chain bracelet. Anti-tarnish, water-resistant, and perfect for pairing or wearing solo.",
+      "colour": "18K Gold",
+      "category": "Bracelets",
+      "selling_price": 500,
+      "old_price": 750,
+      "cost_price": 260,
+      "stock": 14,
+      "image_1": "/uploads/products/bracelet-flatlay.jpg",
+      "image_2": "/uploads/products/bracelet-wrist.jpg",
+      "is_sold_out": false,
+      "status": "published",
+      "is_archived": false,
+      "sort_order": 1,
+      "sale_start": null,
+      "sale_end": null,
+      "createdAt": "2026-10-12T06:57:27.910Z",
+      "updatedAt": "2026-11-06T12:04:30.380Z"
+    },
+    {
+      "id": "prod_2",
+      "name": "Eternity Micro-Pavé Band Ring",
+      "description": "Delicate gold band encrusted with shimmering cubic zirconia micro-stones. Hypoallergenic and comfortable for daily wear.",
+      "colour": "18K Gold",
+      "category": "Rings",
+      "selling_price": 499,
+      "old_price": 650,
+      "cost_price": 210,
+      "stock": 6,
+      "image_1": "/uploads/products/ring-flatlay.jpg",
+      "image_2": "/uploads/products/ring-finger.jpg",
+      "is_sold_out": false,
+      "status": "published",
+      "is_archived": false,
+      "sort_order": 2,
+      "sale_start": null,
+      "sale_end": null,
+      "createdAt": "2026-10-14T06:57:27.910Z",
+      "updatedAt": "2026-11-06T12:15:16.061Z"
+    },
+    {
+      "id": "prod_3",
+      "name": "Celestial Bloom Pendant Necklace",
+      "description": "Intricately detailed floral bloom pendant suspended on a fine 18-inch gold link chain. Ideal for layering and everyday grace.",
+      "colour": "18K Gold",
+      "category": "Necklaces",
+      "selling_price": 699,
+      "old_price": 850,
+      "cost_price": 290,
+      "stock": 11,
+      "image_1": "/uploads/products/necklace-flatlay.jpg",
+      "image_2": "/uploads/products/necklace-model.jpg",
+      "is_sold_out": false,
+      "status": "published",
+      "is_archived": false,
+      "sort_order": 3,
+      "sale_start": null,
+      "sale_end": null,
+      "createdAt": "2026-10-17T06:57:27.910Z",
+      "updatedAt": "2026-11-01T07:51:53.563Z"
+    },
+    {
+      "id": "prod_4",
+      "name": "Aura Petite Sculpted Hoops",
+      "description": "Classy chunky lightweight hoop earrings with secure click-top closure. Crafted in 18k gold finish for effortless shine.",
+      "colour": "18K Gold",
+      "category": "Earrings",
+      "selling_price": 549,
+      "old_price": 700,
+      "cost_price": 230,
+      "stock": 4,
+      "image_1": "/uploads/products/ring-flatlay.jpg",
+      "image_2": "/uploads/products/ring-finger.jpg",
+      "is_sold_out": false,
+      "status": "published",
+      "is_archived": false,
+      "sort_order": 4,
+      "sale_start": null,
+      "sale_end": null,
+      "createdAt": "2026-10-22T06:57:27.910Z",
+      "updatedAt": "2026-10-29T06:57:27.910Z"
+    },
+    {
+      "id": "prod_1793517643044_yyye",
+      "name": "Emerald Tear Gold Drop Earrings",
+      "description": "Stunning teardrop emerald-tone stone encased in 18k gold-plated sculpted bezel. Waterproof & hypoallergenic.",
+      "colour": "18K Gold / Emerald",
+      "category": "Earrings",
+      "selling_price": 699,
+      "old_price": 799,
+      "cost_price": 270,
+      "stock": 9,
+      "image_1": "/uploads/products/ring-flatlay.jpg",
+      "image_2": "/uploads/products/ring-finger.jpg",
+      "is_sold_out": false,
+      "status": "published",
+      "is_archived": false,
+      "sort_order": 5,
+      "sale_start": null,
+      "sale_end": null,
+      "createdAt": "2026-11-01T07:20:43.044Z",
+      "updatedAt": "2026-11-06T12:04:08.165Z"
+    },
+    {
+      "id": "prod_1793520336319_din7",
+      "name": "Emerald Tear Gold Drop Earrings",
+      "description": "Stunning teardrop emerald-tone stone encased in 18k gold-plated sculpted bezel. Waterproof & hypoallergenic.",
+      "colour": "18K Gold / Emerald",
+      "category": "Earrings",
+      "selling_price": 699,
+      "old_price": 799,
+      "cost_price": 270,
+      "stock": 9,
+      "image_1": "/uploads/products/ring-flatlay.jpg",
+      "image_2": "/uploads/products/ring-finger.jpg",
+      "is_sold_out": false,
+      "status": "published",
+      "is_archived": false,
+      "sort_order": 6,
+      "sale_start": null,
+      "sale_end": null,
+      "createdAt": "2026-11-01T08:05:36.319Z",
+      "updatedAt": "2026-11-06T12:17:30.352Z"
+    },
+    {
+      "id": "prod_1793522028956_ymdj",
+      "name": "Emerald Tear Gold Drop Earrings",
+      "description": "Stunning teardrop emerald-tone stone encased in 18k gold-plated sculpted bezel. Waterproof & hypoallergenic.",
+      "colour": "18K Gold / Emerald",
+      "category": "Earrings",
+      "selling_price": 699,
+      "old_price": 799,
+      "cost_price": 270,
+      "stock": 10,
+      "image_1": "/uploads/products/ring-flatlay.jpg",
+      "image_2": "/uploads/products/ring-finger.jpg",
+      "is_sold_out": false,
+      "status": "published",
+      "is_archived": false,
+      "sort_order": 7,
+      "sale_start": null,
+      "sale_end": null,
+      "createdAt": "2026-11-01T08:33:48.956Z",
+      "updatedAt": "2026-11-01T08:33:49.033Z"
+    },
+    {
+      "id": "prod_1793966711231_jqyu",
+      "name": "ddddd",
+      "description": "vv",
+      "colour": ";cns",
+      "category": "Bracelets",
+      "selling_price": 400,
+      "old_price": 5000,
+      "cost_price": 2000,
+      "stock": 10,
+      "image_1": "/uploads/products/prod_1793966688124_eajxw.webp",
+      "image_2": "/uploads/products/bracelet-wrist.jpg",
+      "is_sold_out": false,
+      "status": "draft",
+      "is_archived": false,
+      "sort_order": 8,
+      "sale_start": null,
+      "sale_end": null,
+      "createdAt": "2026-11-06T12:05:11.232Z",
+      "updatedAt": "2026-11-06T12:05:11.232Z"
+    }
+  ],
+  "discounts": [],
+  "orders": [
+    {
+      "id": "SKA-1001",
+      "customer": {
+        "name": "Ayesha Khan",
+        "phone": "0301-2345678",
+        "city": "Lahore",
+        "address": "House 42, Street 8, DHA Phase 5",
+        "notes": "Please call before arriving"
+      },
+      "items": [
+        {
+          "productId": "prod_1",
+          "name": "Aura Herringbone Chain Bracelet",
+          "image": "/uploads/products/bracelet-flatlay.jpg",
+          "colour": "18K Gold",
+          "quantity": 2,
+          "unit_price_at_purchase": 599,
+          "unit_cost_at_purchase": 260,
+          "total_price": 1198
+        },
+        {
+          "productId": "prod_2",
+          "name": "Eternity Micro-Pavé Band Ring",
+          "image": "/uploads/products/ring-flatlay.jpg",
+          "colour": "18K Gold",
+          "quantity": 1,
+          "unit_price_at_purchase": 499,
+          "unit_cost_at_purchase": 210,
+          "total_price": 499
+        }
+      ],
+      "subtotal": 1697,
+      "discount": 169.7,
+      "discountCode": "AURA10",
+      "shipping": 0,
+      "total": 1527.3,
+      "paymentMethod": "cod",
+      "paymentStatus": "paid",
+      "orderStatus": "delivered",
+      "courier": "TCS",
+      "trackingNumber": "TCS-98421034",
+      "history": [
+        {
+          "status": "placed",
+          "timestamp": "2026-10-26T06:57:27.910Z",
+          "note": "Order placed by customer"
+        },
+        {
+          "status": "confirmed",
+          "timestamp": "2026-10-27T06:57:27.910Z",
+          "note": "Order confirmed with customer via WhatsApp"
+        },
+        {
+          "status": "shipped",
+          "timestamp": "2026-10-28T06:57:27.910Z",
+          "note": "Dispatched via TCS tracking TCS-98421034"
+        },
+        {
+          "status": "delivered",
+          "timestamp": "2026-10-30T06:57:27.910Z",
+          "note": "Package delivered and payment collected"
+        }
+      ],
+      "createdAt": "2026-10-26T06:57:27.910Z",
+      "updatedAt": "2026-10-30T06:57:27.910Z"
+    },
+    {
+      "id": "SKA-1002",
+      "customer": {
+        "name": "Fatima Zahra",
+        "phone": "0321-9876543",
+        "city": "Karachi",
+        "address": "Apartment 4B, Clifton Block 4",
+        "notes": "Leave at gate if not home"
+      },
+      "items": [
+        {
+          "productId": "prod_3",
+          "name": "Celestial Bloom Pendant Necklace",
+          "image": "/uploads/products/necklace-flatlay.jpg",
+          "colour": "18K Gold",
+          "quantity": 1,
+          "unit_price_at_purchase": 699,
+          "unit_cost_at_purchase": 290,
+          "total_price": 699
+        }
+      ],
+      "subtotal": 699,
+      "discount": 0,
+      "discountCode": null,
+      "shipping": 150,
+      "total": 849,
+      "paymentMethod": "bank_deposit",
+      "paymentStatus": "receipt_received",
+      "orderStatus": "shipped",
+      "courier": "Leopards",
+      "trackingNumber": "LEO-4482109",
+      "history": [
+        {
+          "status": "placed",
+          "timestamp": "2026-10-29T06:57:27.910Z",
+          "note": "Order placed by customer"
+        },
+        {
+          "status": "confirmed",
+          "timestamp": "2026-10-30T06:57:27.910Z",
+          "note": "Payment verified via Meezan bank deposit"
+        },
+        {
+          "status": "shipped",
+          "timestamp": "2026-10-31T06:57:27.910Z",
+          "note": "Dispatched via Leopards tracking LEO-4482109"
+        }
+      ],
+      "createdAt": "2026-10-29T06:57:27.910Z",
+      "updatedAt": "2026-10-31T06:57:27.910Z"
+    },
+    {
+      "id": "SKA-1003",
+      "customer": {
+        "name": "Mariam Ahmed",
+        "phone": "0333-5551234",
+        "city": "Islamabad",
+        "address": "House 19, Street 4, Sector F-7/2",
+        "notes": ""
+      },
+      "items": [
+        {
+          "productId": "prod_1",
+          "name": "Aura Herringbone Chain Bracelet",
+          "image": "/uploads/products/bracelet-flatlay.jpg",
+          "colour": "18K Gold",
+          "quantity": 1,
+          "unit_price_at_purchase": 599,
+          "unit_cost_at_purchase": 260,
+          "total_price": 599
+        },
+        {
+          "productId": "prod_4",
+          "name": "Aura Petite Sculpted Hoops",
+          "image": "/uploads/products/ring-flatlay.jpg",
+          "colour": "18K Gold",
+          "quantity": 1,
+          "unit_price_at_purchase": 549,
+          "unit_cost_at_purchase": 230,
+          "total_price": 549
+        }
+      ],
+      "subtotal": 1148,
+      "discount": 100,
+      "discountCode": "SAVE100",
+      "shipping": 150,
+      "total": 1198,
+      "paymentMethod": "cod",
+      "paymentStatus": "unpaid",
+      "orderStatus": "placed",
+      "courier": null,
+      "trackingNumber": null,
+      "history": [
+        {
+          "status": "placed",
+          "timestamp": "2026-10-31T18:57:27.910Z",
+          "note": "Order placed by customer"
+        }
+      ],
+      "createdAt": "2026-10-31T18:57:27.910Z",
+      "updatedAt": "2026-10-31T18:57:27.910Z"
+    },
+    {
+      "id": "SKA-1004",
+      "customer": {
+        "name": "Zara Sheikh",
+        "phone": "0300-9876543",
+        "city": "Karachi",
+        "address": "Bungalow 15-A, Street 4, Defense Phase 6",
+        "notes": "Call before delivery please"
+      },
+      "items": [
+        {
+          "productId": "prod_1793517643044_yyye",
+          "name": "Emerald Tear Gold Drop Earrings",
+          "image": "/uploads/products/ring-flatlay.jpg",
+          "colour": "18K Gold / Emerald",
+          "quantity": 2,
+          "unit_price_at_purchase": 699,
+          "unit_cost_at_purchase": 270,
+          "total_price": 1398
+        }
+      ],
+      "subtotal": 1398,
+      "discount": 140,
+      "discountCode": "AURA10",
+      "shipping": 150,
+      "total": 1408,
+      "paymentMethod": "cod",
+      "paymentStatus": "unpaid",
+      "orderStatus": "cancelled",
+      "courier": "TCS",
+      "trackingNumber": "TCS-99182345",
+      "history": [
+        {
+          "status": "placed",
+          "timestamp": "2026-11-01T07:20:43.138Z",
+          "note": "Order placed by customer via store"
+        },
+        {
+          "status": "shipped",
+          "timestamp": "2026-11-01T07:20:43.160Z",
+          "note": "Dispatched via TCS Express overnight"
+        },
+        {
+          "status": "cancelled",
+          "timestamp": "2026-11-01T07:20:43.173Z",
+          "note": "Customer requested cancellation"
+        }
+      ],
+      "createdAt": "2026-11-01T07:20:43.138Z",
+      "updatedAt": "2026-11-01T07:20:43.173Z"
+    },
+    {
+      "id": "SKA-1005",
+      "customer": {
+        "name": "sa",
+        "phone": "03125175788",
+        "city": "Rawalpindi",
+        "address": "34",
+        "notes": ""
+      },
+      "items": [
+        {
+          "productId": "prod_2",
+          "name": "Eternity Micro-Pavé Band Ring",
+          "image": "/uploads/products/ring-flatlay.jpg",
+          "colour": "18K Gold",
+          "quantity": 1,
+          "unit_price_at_purchase": 499,
+          "unit_cost_at_purchase": 210,
+          "total_price": 499
+        }
+      ],
+      "subtotal": 499,
+      "discount": 0,
+      "discountCode": null,
+      "shipping": 150,
+      "total": 649,
+      "paymentMethod": "cod",
+      "paymentStatus": "unpaid",
+      "orderStatus": "placed",
+      "courier": null,
+      "trackingNumber": null,
+      "history": [
+        {
+          "status": "placed",
+          "timestamp": "2026-11-01T07:46:26.179Z",
+          "note": "Order placed by customer via store"
+        }
+      ],
+      "createdAt": "2026-11-01T07:46:26.179Z",
+      "updatedAt": "2026-11-01T07:46:26.179Z"
+    },
+    {
+      "id": "SKA-1006",
+      "customer": {
+        "name": "sa",
+        "phone": "03125175788",
+        "city": "Rawalpindi",
+        "address": "34",
+        "notes": ""
+      },
+      "items": [
+        {
+          "productId": "prod_3",
+          "name": "Celestial Bloom Pendant Necklace",
+          "image": "/uploads/products/necklace-flatlay.jpg",
+          "colour": "18K Gold",
+          "quantity": 1,
+          "unit_price_at_purchase": 699,
+          "unit_cost_at_purchase": 290,
+          "total_price": 699
+        }
+      ],
+      "subtotal": 699,
+      "discount": 0,
+      "discountCode": null,
+      "shipping": 150,
+      "total": 849,
+      "paymentMethod": "cod",
+      "paymentStatus": "unpaid",
+      "orderStatus": "placed",
+      "courier": "",
+      "trackingNumber": "",
+      "history": [
+        {
+          "status": "placed",
+          "timestamp": "2026-11-01T07:51:53.563Z",
+          "note": "Order placed by customer via store"
+        },
+        {
+          "status": "placed",
+          "timestamp": "2026-11-01T07:52:15.628Z",
+          "note": "Status changed to placed"
+        }
+      ],
+      "createdAt": "2026-11-01T07:51:53.563Z",
+      "updatedAt": "2026-11-01T07:52:15.628Z"
+    },
+    {
+      "id": "SKA-1007",
+      "customer": {
+        "name": "Zara Sheikh",
+        "phone": "0300-9876543",
+        "city": "Karachi",
+        "address": "Bungalow 15-A, Street 4, Defense Phase 6",
+        "notes": "Call before delivery please"
+      },
+      "items": [
+        {
+          "productId": "prod_1793520336319_din7",
+          "name": "Emerald Tear Gold Drop Earrings",
+          "image": "/uploads/products/ring-flatlay.jpg",
+          "colour": "18K Gold / Emerald",
+          "quantity": 2,
+          "unit_price_at_purchase": 699,
+          "unit_cost_at_purchase": 270,
+          "total_price": 1398
+        }
+      ],
+      "subtotal": 1398,
+      "discount": 140,
+      "discountCode": "AURA10",
+      "shipping": 150,
+      "total": 1408,
+      "paymentMethod": "cod",
+      "paymentStatus": "unpaid",
+      "orderStatus": "cancelled",
+      "courier": "TCS",
+      "trackingNumber": "TCS-99182345",
+      "history": [
+        {
+          "status": "placed",
+          "timestamp": "2026-11-01T08:05:36.364Z",
+          "note": "Order placed by customer via store"
+        },
+        {
+          "status": "shipped",
+          "timestamp": "2026-11-01T08:05:36.383Z",
+          "note": "Dispatched via TCS Express overnight"
+        },
+        {
+          "status": "cancelled",
+          "timestamp": "2026-11-01T08:05:36.395Z",
+          "note": "Customer requested cancellation"
+        }
+      ],
+      "createdAt": "2026-11-01T08:05:36.364Z",
+      "updatedAt": "2026-11-01T08:05:36.395Z"
+    },
+    {
+      "id": "SKA-1008",
+      "customer": {
+        "name": "Zara Sheikh",
+        "phone": "0300-9876543",
+        "city": "Karachi",
+        "address": "Bungalow 15-A, Street 4, Defense Phase 6",
+        "notes": "Call before delivery please"
+      },
+      "items": [
+        {
+          "productId": "prod_1793522028956_ymdj",
+          "name": "Emerald Tear Gold Drop Earrings",
+          "image": "/uploads/products/ring-flatlay.jpg",
+          "colour": "18K Gold / Emerald",
+          "quantity": 2,
+          "unit_price_at_purchase": 699,
+          "unit_cost_at_purchase": 270,
+          "total_price": 1398
+        }
+      ],
+      "subtotal": 1398,
+      "discount": 0,
+      "discountCode": null,
+      "shipping": 150,
+      "total": 1548,
+      "paymentMethod": "cod",
+      "paymentStatus": "unpaid",
+      "orderStatus": "cancelled",
+      "courier": "TCS",
+      "trackingNumber": "TCS-99182345",
+      "history": [
+        {
+          "status": "placed",
+          "timestamp": "2026-11-01T08:33:49.001Z",
+          "note": "Order placed by customer via store"
+        },
+        {
+          "status": "shipped",
+          "timestamp": "2026-11-01T08:33:49.020Z",
+          "note": "Dispatched via TCS Express overnight"
+        },
+        {
+          "status": "cancelled",
+          "timestamp": "2026-11-01T08:33:49.033Z",
+          "note": "Customer requested cancellation"
+        }
+      ],
+      "createdAt": "2026-11-01T08:33:49.001Z",
+      "updatedAt": "2026-11-01T08:33:49.033Z"
+    },
+    {
+      "id": "SKA-1009",
+      "customer": {
+        "name": "I Me",
+        "phone": "03125175788",
+        "city": "Rawalpindi",
+        "address": "19",
+        "notes": ""
+      },
+      "items": [
+        {
+          "productId": "prod_1793517643044_yyye",
+          "name": "Emerald Tear Gold Drop Earrings",
+          "image": "/uploads/products/ring-flatlay.jpg",
+          "colour": "18K Gold / Emerald",
+          "quantity": 1,
+          "unit_price_at_purchase": 699,
+          "unit_cost_at_purchase": 270,
+          "total_price": 699
+        }
+      ],
+      "subtotal": 699,
+      "discount": 0,
+      "discountCode": null,
+      "shipping": 150,
+      "total": 849,
+      "paymentMethod": "cod",
+      "paymentStatus": "unpaid",
+      "orderStatus": "placed",
+      "courier": "",
+      "trackingNumber": "",
+      "history": [
+        {
+          "status": "placed",
+          "timestamp": "2026-11-06T12:04:08.165Z",
+          "note": "Order placed by customer via store"
+        },
+        {
+          "status": "placed",
+          "timestamp": "2026-11-06T12:04:20.120Z",
+          "note": "Status changed to placed"
+        }
+      ],
+      "createdAt": "2026-11-06T12:04:08.165Z",
+      "updatedAt": "2026-11-06T12:04:20.120Z"
+    },
+    {
+      "id": "SKA-1010",
+      "customer": {
+        "name": "AHMAD MUJTABA MUJTABA",
+        "phone": "03125175788",
+        "city": "Rawalpindi",
+        "address": "34",
+        "notes": ""
+      },
+      "items": [
+        {
+          "productId": "prod_2",
+          "name": "Eternity Micro-Pavé Band Ring",
+          "image": "/uploads/products/ring-flatlay.jpg",
+          "colour": "18K Gold",
+          "quantity": 1,
+          "unit_price_at_purchase": 499,
+          "unit_cost_at_purchase": 210,
+          "total_price": 499
+        }
+      ],
+      "subtotal": 499,
+      "discount": 0,
+      "discountCode": null,
+      "shipping": 150,
+      "total": 649,
+      "paymentMethod": "cod",
+      "paymentStatus": "unpaid",
+      "orderStatus": "placed",
+      "courier": "",
+      "trackingNumber": "",
+      "history": [
+        {
+          "status": "placed",
+          "timestamp": "2026-11-06T12:15:16.061Z",
+          "note": "Order placed by customer via store"
+        },
+        {
+          "status": "placed",
+          "timestamp": "2026-11-06T12:15:29.357Z",
+          "note": "Status changed to placed"
+        }
+      ],
+      "createdAt": "2026-11-06T12:15:16.061Z",
+      "updatedAt": "2026-11-06T12:15:29.357Z"
+    },
+    {
+      "id": "SKA-1011",
+      "customer": {
+        "name": "AHMAD MUJTABA MUJTABA",
+        "phone": "03125175788",
+        "city": "Rawalpindi",
+        "address": "34",
+        "notes": ""
+      },
+      "items": [
+        {
+          "productId": "prod_1793520336319_din7",
+          "name": "Emerald Tear Gold Drop Earrings",
+          "image": "/uploads/products/ring-flatlay.jpg",
+          "colour": "18K Gold / Emerald",
+          "quantity": 1,
+          "unit_price_at_purchase": 699,
+          "unit_cost_at_purchase": 270,
+          "total_price": 699
+        }
+      ],
+      "subtotal": 699,
+      "discount": 0,
+      "discountCode": null,
+      "shipping": 150,
+      "total": 849,
+      "paymentMethod": "cod",
+      "paymentStatus": "unpaid",
+      "orderStatus": "placed",
+      "courier": "",
+      "trackingNumber": "",
+      "history": [
+        {
+          "status": "placed",
+          "timestamp": "2026-11-06T12:17:30.352Z",
+          "note": "Order placed by customer via store"
+        },
+        {
+          "status": "placed",
+          "timestamp": "2026-11-06T12:17:36.616Z",
+          "note": "Status changed to placed"
+        }
+      ],
+      "createdAt": "2026-11-06T12:17:30.352Z",
+      "updatedAt": "2026-11-06T12:17:36.616Z"
+    }
+  ],
+  "expenses": [
+    {
+      "id": "exp_1",
+      "date": "2026-10-22",
+      "category": "Packaging",
+      "amount": 800,
+      "note": "Custom velvet pouches & gold foil shipping boxes",
+      "createdAt": "2026-10-22T06:57:27.910Z"
+    },
+    {
+      "id": "exp_2",
+      "date": "2026-10-28",
+      "category": "Ad Spend",
+      "amount": 1200,
+      "note": "Instagram & TikTok sponsored catalog ad campaign",
+      "createdAt": "2026-10-28T06:57:27.910Z"
+    }
+  ],
+  "inventoryLogs": [
+    {
+      "id": "log_1",
+      "productId": "prod_1",
+      "productName": "Aura Herringbone Chain Bracelet",
+      "change": 15,
+      "newStock": 15,
+      "reason": "Initial stock intake from workshop",
+      "timestamp": "2026-10-12T06:57:27.910Z"
+    },
+    {
+      "id": "log_2",
+      "productId": "prod_1",
+      "productName": "Aura Herringbone Chain Bracelet",
+      "change": -1,
+      "newStock": 14,
+      "reason": "Order #SKA-1003 placed",
+      "timestamp": "2026-10-31T18:57:27.910Z"
+    },
+    {
+      "id": "log_1793517643044_ktu",
+      "productId": "prod_1793517643044_yyye",
+      "productName": "Emerald Tear Gold Drop Earrings",
+      "change": 10,
+      "newStock": 10,
+      "reason": "Initial product creation",
+      "timestamp": "2026-11-01T07:20:43.044Z"
+    },
+    {
+      "id": "log_1793517643138_wxo",
+      "productId": "prod_1793517643044_yyye",
+      "productName": "Emerald Tear Gold Drop Earrings",
+      "change": -2,
+      "newStock": 8,
+      "reason": "Customer order #SKA-1004",
+      "timestamp": "2026-11-01T07:20:43.138Z"
+    },
+    {
+      "id": "log_1793517643172_kyf",
+      "productId": "prod_1793517643044_yyye",
+      "productName": "Emerald Tear Gold Drop Earrings",
+      "change": 2,
+      "newStock": 10,
+      "reason": "Stock restored from cancelled order #SKA-1004",
+      "timestamp": "2026-11-01T07:20:43.173Z"
+    },
+    {
+      "id": "log_1793519186179_cdx",
+      "productId": "prod_2",
+      "productName": "Eternity Micro-Pavé Band Ring",
+      "change": -1,
+      "newStock": 7,
+      "reason": "Customer order #SKA-1005",
+      "timestamp": "2026-11-01T07:46:26.179Z"
+    },
+    {
+      "id": "log_1793519513563_8mo",
+      "productId": "prod_3",
+      "productName": "Celestial Bloom Pendant Necklace",
+      "change": -1,
+      "newStock": 11,
+      "reason": "Customer order #SKA-1006",
+      "timestamp": "2026-11-01T07:51:53.563Z"
+    },
+    {
+      "id": "log_1793520336319_50h",
+      "productId": "prod_1793520336319_din7",
+      "productName": "Emerald Tear Gold Drop Earrings",
+      "change": 10,
+      "newStock": 10,
+      "reason": "Initial product creation",
+      "timestamp": "2026-11-01T08:05:36.319Z"
+    },
+    {
+      "id": "log_1793520336364_77h",
+      "productId": "prod_1793520336319_din7",
+      "productName": "Emerald Tear Gold Drop Earrings",
+      "change": -2,
+      "newStock": 8,
+      "reason": "Customer order #SKA-1007",
+      "timestamp": "2026-11-01T08:05:36.364Z"
+    },
+    {
+      "id": "log_1793520336395_lyv",
+      "productId": "prod_1793520336319_din7",
+      "productName": "Emerald Tear Gold Drop Earrings",
+      "change": 2,
+      "newStock": 10,
+      "reason": "Stock restored from cancelled order #SKA-1007",
+      "timestamp": "2026-11-01T08:05:36.395Z"
+    },
+    {
+      "id": "log_1793522028956_tvh",
+      "productId": "prod_1793522028956_ymdj",
+      "productName": "Emerald Tear Gold Drop Earrings",
+      "change": 10,
+      "newStock": 10,
+      "reason": "Initial product creation",
+      "timestamp": "2026-11-01T08:33:48.956Z"
+    },
+    {
+      "id": "log_1793522029001_hgx",
+      "productId": "prod_1793522028956_ymdj",
+      "productName": "Emerald Tear Gold Drop Earrings",
+      "change": -2,
+      "newStock": 8,
+      "reason": "Customer order #SKA-1008",
+      "timestamp": "2026-11-01T08:33:49.001Z"
+    },
+    {
+      "id": "log_1793522029033_49j",
+      "productId": "prod_1793522028956_ymdj",
+      "productName": "Emerald Tear Gold Drop Earrings",
+      "change": 2,
+      "newStock": 10,
+      "reason": "Stock restored from cancelled order #SKA-1008",
+      "timestamp": "2026-11-01T08:33:49.033Z"
+    },
+    {
+      "id": "log_1793966648165_baf",
+      "productId": "prod_1793517643044_yyye",
+      "productName": "Emerald Tear Gold Drop Earrings",
+      "change": -1,
+      "newStock": 9,
+      "reason": "Customer order #SKA-1009",
+      "timestamp": "2026-11-06T12:04:08.165Z"
+    },
+    {
+      "id": "log_1793966711232_xaw",
+      "productId": "prod_1793966711231_jqyu",
+      "productName": "ddddd",
+      "change": 10,
+      "newStock": 10,
+      "reason": "Initial product creation",
+      "timestamp": "2026-11-06T12:05:11.232Z"
+    },
+    {
+      "id": "log_1793967316061_s1t",
+      "productId": "prod_2",
+      "productName": "Eternity Micro-Pavé Band Ring",
+      "change": -1,
+      "newStock": 6,
+      "reason": "Customer order #SKA-1010",
+      "timestamp": "2026-11-06T12:15:16.061Z"
+    },
+    {
+      "id": "log_1793967450352_hm1",
+      "productId": "prod_1793520336319_din7",
+      "productName": "Emerald Tear Gold Drop Earrings",
+      "change": -1,
+      "newStock": 9,
+      "reason": "Customer order #SKA-1011",
+      "timestamp": "2026-11-06T12:17:30.352Z"
+    }
+  ]
+}

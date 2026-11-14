@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>SK Aura Jewelry — Owner Portal</title>
+  <meta name="robots" content="noindex, nofollow">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body class="admin-body">
+
+  <!-- ================= AUTH VIEW (LOGIN / RESET) ================= -->
+  <div id="authView" class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <span class="auth-gem">✨</span>
+        <h1 class="auth-title">SK Aura Jewelry</h1>
+        <p class="auth-subtitle">Private Owner Dashboard</p>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="auth-form">
+        <div id="loginError" class="auth-alert error-alert" style="display: none;"></div>
+
+        <div class="form-group">
+          <label for="loginEmail">Owner Email</label>
+          <input type="email" id="loginEmail" required autocomplete="username" placeholder="owner@skaura.com" value="owner@skaura.com">
+        </div>
+
+        <div class="form-group">
+          <div class="label-row">
+            <label for="loginPassword">Password</label>
+            <button type="button" class="btn-text-gold" id="forgotPasswordBtn">Forgot?</button>
+          </div>
+          <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="••••••••" value="admin123456">
+        </div>
+
+        <div class="form-check">
+          <input type="checkbox" id="rememberMe" checked>
+          <label for="rememberMe">Keep me logged in on this phone (30 days)</label>
+        </div>
+
+        <button type="submit" class="btn btn-gold btn-block btn-lg" id="loginSubmitBtn">
+          <span>Log In to Dashboard</span>
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+
+        <p class="auth-hint">Default login: <code>owner@skaura.com</code> / <code>admin123456</code></p>
+      </form>
+
+      <!-- 2FA Code Form -->
+      <form id="twoFactorForm" class="auth-form" style="display: none;">
+        <div class="two-factor-notice">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-md text-gold"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <h3>Two-Step Verification</h3>
+          <p>Please enter the 6-digit code sent to your email.</p>
+        </div>
+
+        <div id="twoFactorError" class="auth-alert error-alert" style="display: none;"></div>
+
+        <div class="form-group">
+          <input type="text" id="twoFactorCode" maxlength="6" inputmode="numeric" placeholder="123456" class="code-input" autofocus>
+        </div>
+
+        <button type="submit" class="btn btn-gold btn-block btn-lg">Verify & Enter</button>
+        <button type="button" class="btn btn-secondary btn-block mt-2" id="backToLoginBtn">Back to Login</button>
+      </form>
+
+      <!-- Reset Password Form -->
+      <form id="resetPasswordForm" class="auth-form" style="display: none;">
+        <h3>Set New Password</h3>
+        <p class="auth-desc">Enter your new secure password below.</p>
+        <div id="resetError" class="auth-alert error-alert" style="display: none;"></div>
+        <div id="resetSuccess" class="auth-alert success-alert" style="display: none;"></div>
+
+        <div class="form-group">
+          <label for="newPassword">New Password (min 6 characters)</label>
+          <input type="password" id="newPassword" required minlength="6" placeholder="••••••••">
+        </div>
+
+        <button type="submit" class="btn btn-gold btn-block btn-lg">Update Password</button>
+        <button type="button" class="btn btn-secondary btn-block mt-2" id="cancelResetBtn">Cancel</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= DASHBOARD MAIN WRAPPER ================= -->
+  <div id="dashboardApp" class="dashboard-layout" style="display: none;">
+
+    <!-- Top Mobile Header -->
+    <header class="mobile-top-header">
+      <div class="mobile-brand">
+        <span class="brand-sparkle">✨</span>
+        <span class="brand-name">SK Aura</span>
+        <span class="brand-badge">Owner</span>
+      </div>
+      <div class="header-right">
+        <button class="icon-btn-round" id="orderAlertBell" title="New Orders">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="badge-dot" id="bellBadge" style="display: none;"></span>
+        </button>
+        <button class="icon-btn-round" id="refreshBtn" title="Refresh Data">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-emblem">✨</div>
+        <div class="brand-info">
+          <h2>SK Aura Jewelry</h2>
+          <span class="role-pill">Owner Portal</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#dashboard" class="nav-item active" data-tab="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="#orders" class="nav-item" data-tab="orders">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span>Orders</span>
+          <span class="nav-count-badge" id="waitingOrdersBadge" style="display: none;">0</span>
+        </a>
+        <a href="#products" class="nav-item" data-tab="products">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/></svg>
+          <span>Products</span>
+        </a>
+        <a href="#offers" class="nav-item" data-tab="offers">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+          <span>Offers & Promo</span>
+        </a>
+        <a href="#customers" class="nav-item" data-tab="customers">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Customers</span>
+        </a>
+        <a href="#inventory" class="nav-item" data-tab="inventory">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+          <span>Inventory</span>
+          <span class="nav-alert-badge" id="lowStockBadge" style="display: none;">0</span>
+        </a>
+        <a href="#settings" class="nav-item" data-tab="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="owner-pill">
+          <div class="owner-avatar">SK</div>
+          <div class="owner-details">
+            <span class="owner-name" id="sidebarOwnerEmail">owner@skaura.com</span>
+            <span class="owner-status">Logged in</span>
+          </div>
+        </div>
+        <button class="btn btn-secondary btn-block btn-sm" id="logoutBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-sm"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+          <span>Log Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+
+      <!-- ================= SECTION 1: DASHBOARD ================= -->
+      <section id="tab-dashboard" class="content-tab active">
+        <div class="section-header">
+          <div>
+            <h1 class="page-title">Executive Dashboard</h1>
+            <p class="page-subtitle">Real-time revenue, profit analytics, and jewelry order volume</p>
+          </div>
+
+          <!-- Date Filter Controls -->
+          <div class="date-filter-group">
+            <button class="filter-pill active" data-period="today">Today</button>
+            <button class="filter-pill" data-period="7days">7 Days</button>
+            <button class="filter-pill" data-period="30days">30 Days</button>
+            <button class="filter-pill" data-period="thisMonth">This Month</button>
+            <button class="filter-pill" id="customFilterBtn">Custom</button>
+          </div>
+        </div>
+
+        <!-- Custom Date Range Bar (hidden by default) -->
+        <div id="customDateRow" class="custom-date-box" style="display: none;">
+          <div class="custom-date-inputs">
+            <div>
+              <label>From:</label>
+              <input type="date" id="customStartDate">
+            </div>
+            <div>
+              <label>To:</label>
+              <input type="date" id="customEndDate">
+            </div>
+            <button class="btn btn-gold btn-sm" id="applyCustomDateBtn">Apply Filter</button>
+          </div>
+        </div>
+
+        <!-- Hero Metric Cards Grid -->
+        <div class="metrics-grid">
+          <div class="card metric-card gold-border">
+            <div class="metric-top">
+              <span class="metric-label">Today's Sales</span>
+              <span class="metric-badge">Live</span>
+            </div>
+            <div class="metric-val" id="metricTodaySales">Rs 0</div>
+            <div class="metric-sub" id="metricTodayProfit">Profit: Rs 0</div>
+          </div>
+
+          <div class="card metric-card">
+            <div class="metric-top">
+              <span class="metric-label">This Week</span>
+              <span class="metric-badge">7d</span>
+            </div>
+            <div class="metric-val" id="metricWeekSales">Rs 0</div>
+            <div class="metric-sub" id="metricWeekProfit">Profit: Rs 0</div>
+          </div>
+
+          <div class="card metric-card">
+            <div class="metric-top">
+              <span class="metric-label">This Month</span>
+              <span class="metric-badge">Month</span>
+            </div>
+            <div class="metric-val" id="metricMonthSales">Rs 0</div>
+            <div class="metric-sub" id="metricMonthProfit">Profit: Rs 0</div>
+          </div>
+
+          <div class="card metric-card highlight-card">
+            <div class="metric-top">
+              <span class="metric-label">New Orders Waiting</span>
+              <span class="metric-pulse"></span>
+            </div>
+            <div class="metric-val text-gold" id="metricWaitingOrders">0</div>
+            <div class="metric-sub">Pending confirmation</div>
+          </div>
+
+          <div class="card metric-card">
+            <div class="metric-top">
+              <span class="metric-label">Gross Profit</span>
+              <span class="info-tip" title="Selling price minus cost price of delivered/active orders, minus discounts">ℹ️</span>
+            </div>
+            <div class="metric-val text-success" id="metricGrossProfit">Rs 0</div>
+            <div class="metric-sub">Before manual expenses</div>
+          </div>
+
+          <div class="card metric-card gold-glow">
+            <div class="metric-top">
+              <span class="metric-label">NET Profit</span>
+              <span class="metric-badge gold">Real Pocket</span>
+            </div>
+            <div class="metric-val text-gold-bold" id="metricNetProfit">Rs 0</div>
+            <div class="metric-sub" id="metricExpensesSub">After Rs 0 expenses</div>
+          </div>
+
+          <div class="card metric-card">
+            <div class="metric-top">
+              <span class="metric-label">Low Stock Items</span>
+              <span class="metric-badge warning">Alert</span>
+            </div>
+            <div class="metric-val text-warning" id="metricLowStock">0</div>
+            <div class="metric-sub">Need workshop restock</div>
+          </div>
+        </div>
+
+        <!-- Sales & Profit Chart -->
+        <div class="dashboard-split">
+          <div class="card chart-card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Sales & Profit (Last 30 Days)</h3>
+                <p class="card-subtitle">Daily revenue trajectory compared with actual calculated profit</p>
+              </div>
+              <div class="chart-legend">
+                <span class="legend-dot sales-dot"></span><span>Sales</span>
+                <span class="legend-dot profit-dot"></span><span>Profit</span>
+              </div>
+            </div>
+            <div class="chart-container" id="salesChartBox">
+              <!-- Rendered via SVG -->
+            </div>
+          </div>
+
+          <!-- Best Sellers List -->
+          <div class="card best-sellers-card">
+            <div class="card-header">
+              <h3 class="card-title">Best Sellers</h3>
+              <span class="card-tag">Top Volume</span>
+            </div>
+            <div id="bestSellersList" class="best-sellers-list">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Financial Breakdown & Manual Expenses -->
+        <div class="dashboard-split mt-4">
+          <!-- Order Returns / Cancellations (Separated) -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Order Status Exceptions</h3>
+              <span class="card-tag">Not Counted in Profit</span>
+            </div>
+            <div class="exceptions-grid">
+              <div class="exception-box">
+                <span class="exc-label">Cancelled Orders:</span>
+                <span class="exc-val text-danger" id="cancelledOrdersCount">0 orders (Rs 0)</span>
+                <small class="text-muted">Stock automatically returned</small>
+              </div>
+              <div class="exception-box">
+                <span class="exc-label">Returned Orders:</span>
+                <span class="exc-val text-warning" id="returnedOrdersCount">0 orders (Rs 0)</span>
+                <small class="text-muted">Stock automatically returned</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Manual Expenses Module -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Manual Expenses</h3>
+                <p class="card-subtitle">Packaging, ad spend, courier fees subtracted to show NET profit</p>
+              </div>
+              <button class="btn btn-gold btn-sm" id="addExpenseBtn">+ Add Expense</button>
+            </div>
+            <div class="expenses-table-wrap">
+              <table class="simple-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Category</th>
+                    <th>Note</th>
+                    <th>Amount</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="expensesTableBody">
+                  <!-- Rendered via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SECTION 2: ORDERS ================= -->
+      <section id="tab-orders" class="content-tab">
+        <div class="section-header">
+          <div>
+            <h1 class="page-title">Orders Management</h1>
+            <p class="page-subtitle">Track, update courier details, dispatch, and print packing slips</p>
+          </div>
+          <div class="action-btn-row">
+            <button class="btn btn-secondary btn-sm" id="exportOrdersCsvBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-sm"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+              <span>Export CSV</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter & Search Bar -->
+        <div class="card table-filter-bar">
+          <div class="search-input-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="search-icon"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="orderSearchInput" placeholder="Search by Order # (SKA-1001), phone, or customer name...">
+          </div>
+          <div class="status-chips">
+            <button class="chip active" data-status="all">All</button>
+            <button class="chip" data-status="placed">New Placed</button>
+            <button class="chip" data-status="confirmed">Confirmed</button>
+            <button class="chip" data-status="shipped">Shipped</button>
+            <button class="chip" data-status="delivered">Delivered</button>
+            <button class="chip" data-status="cancelled">Cancelled</button>
+            <button class="chip" data-status="returned">Returned</button>
+          </div>
+        </div>
+
+        <!-- Orders Table -->
+        <div class="card table-card">
+          <div class="table-responsive">
+            <table class="data-table" id="ordersTable">
+              <thead>
+                <tr>
+                  <th>Order #</th>
+                  <th>Date</th>
+                  <th>Customer</th>
+                  <th>City</th>
+                  <th>Items</th>
+                  <th>Total</th>
+                  <th>Est. Profit</th>
+                  <th>Payment</th>
+                  <th>Status</th>
+                  <th>Courier</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTableBody">
+                <!-- Rendered via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SECTION 3: PRODUCTS ================= -->
+      <section id="tab-products" class="content-tab">
+        <div class="section-header">
+          <div>
+            <h1 class="page-title">Product Catalog</h1>
+            <p class="page-subtitle">Manage prices, cost prices, profit margins, 4:5 photos, and live status</p>
+          </div>
+          <div class="action-btn-row">
+            <button class="btn btn-secondary btn-sm" id="bulkPriceBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-sm"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              <span>Bulk Price Change</span>
+            </button>
+            <button class="btn btn-gold btn-sm" id="addProductBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-sm"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>+ Add New Product</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card table-card">
+          <div class="table-responsive">
+            <table class="data-table" id="productsTable">
+              <thead>
+                <tr>
+                  <th style="width: 40px;">Order</th>
+                  <th>Photo</th>
+                  <th>Product Name</th>
+                  <th>Category</th>
+                  <th>Selling Price (PKR)</th>
+                  <th>Cost (Private)</th>
+                  <th>Profit / Margin</th>
+                  <th>Stock</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="productsTableBody">
+                <!-- Rendered via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SECTION 4: OFFERS & DISCOUNTS ================= -->
+      <section id="tab-offers" class="content-tab">
+        <div class="section-header">
+          <div>
+            <h1 class="page-title">Offers & Discounts</h1>
+            <p class="page-subtitle">Create promo codes, schedule temporary sales, and edit the store banner</p>
+          </div>
+          <button class="btn btn-gold btn-sm" id="addCouponBtn">+ Create Discount Code</button>
+        </div>
+
+        <!-- Announcement Bar Live Editor with Show/Hide & Colors -->
+        <div class="card mb-4" id="announcementEditorCard">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Store Announcement Bar</h3>
+              <p class="card-subtitle">Control visibility, colors, and promotional text displayed at the very top of your store in real-time</p>
+            </div>
+            <button class="btn btn-gold btn-sm" id="saveAnnouncementBtn">Save Banner Settings</button>
+          </div>
+
+          <div class="card-body p-3">
+            <!-- Show / Hide Banner Switch -->
+            <div class="toggle-card mb-3">
+              <div>
+                <strong>Show Announcement Banner on Store</strong>
+                <p class="text-muted" style="font-size:12px;margin-top:2px;">Turn on to display at top of site, or turn off to hide it completely.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="announcementEnabledSwitch" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <!-- Live Interactive Banner Preview -->
+            <div class="form-group mb-3">
+              <label style="font-size:12px;font-weight:600;display:block;margin-bottom:6px;">Live Customer Banner Preview:</label>
+              <div id="bannerLivePreview" class="announcement-preview-strip theme-gold">
+                <span class="preview-sparkle">✨</span>
+                <span id="previewTextContent">Free shipping all across Pakistan on orders above Rs 1,500 ✨</span>
+                <span class="preview-sparkle">✨</span>
+              </div>
+            </div>
+
+            <!-- Color Palette Preset Selector -->
+            <div class="form-group mb-3">
+              <label style="font-size:12px;font-weight:600;display:block;margin-bottom:8px;">Choose Banner Color:</label>
+              <div class="banner-color-presets">
+                <button type="button" class="color-preset-btn active" data-theme="gold" title="Radiant Champagne Gold">
+                  <span class="color-swatch swatch-gold"></span>
+                  <span>Champagne Gold</span>
+                </button>
+                <button type="button" class="color-preset-btn" data-theme="cream" title="Soft Silk Ivory">
+                  <span class="color-swatch swatch-cream"></span>
+                  <span>Silk Ivory</span>
+                </button>
+                <button type="button" class="color-preset-btn" data-theme="rosegold" title="Rose Gold Shimmer">
+                  <span class="color-swatch swatch-rosegold"></span>
+                  <span>Rose Gold</span>
+                </button>
+                <button type="button" class="color-preset-btn" data-theme="emerald" title="Royal Emerald Velvet">
+                  <span class="color-swatch swatch-emerald"></span>
+                  <span>Emerald Luxe</span>
+                </button>
+                <button type="button" class="color-preset-btn" data-theme="black" title="Midnight Luxe">
+                  <span class="color-swatch swatch-black"></span>
+                  <span>Midnight Black</span>
+                </button>
+                <button type="button" class="color-preset-btn" data-theme="custom" title="Custom Colors">
+                  <span class="color-swatch swatch-custom">🎨</span>
+                  <span>Custom Color...</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Custom Color Pickers (revealed when custom theme selected) -->
+            <div id="customColorRow" class="form-grid-2 mb-3" style="display: none; background: var(--bg-subtle); padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-dark);">
+              <div class="form-group mb-0">
+                <label style="font-size:12px;">Banner Background Color:</label>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <input type="color" id="bannerCustomBg" value="#C5A059" style="width:48px;height:36px;padding:2px;cursor:pointer;border-radius:4px;border:1px solid var(--border-dark);">
+                  <input type="text" id="bannerCustomBgText" value="#C5A059" class="form-control-sm" style="flex:1;">
+                </div>
+              </div>
+              <div class="form-group mb-0">
+                <label style="font-size:12px;">Banner Text Color:</label>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <input type="color" id="bannerCustomText" value="#1A1A1A" style="width:48px;height:36px;padding:2px;cursor:pointer;border-radius:4px;border:1px solid var(--border-dark);">
+                  <input type="text" id="bannerCustomTextColor" value="#1A1A1A" class="form-control-sm" style="flex:1;">
+                </div>
+              </div>
+            </div>
+
+            <!-- Banner Text Input -->
+            <div class="form-group mb-0">
+              <label style="font-size:12px;font-weight:600;">Banner Announcement Text:</label>
+              <input type="text" id="announcementInput" placeholder="e.g. Free shipping all across Pakistan on orders above Rs 1,500 ✨" class="form-control-lg">
+            </div>
+          </div>
+        </div>
+
+        <!-- Promo Codes Table -->
+        <div class="card table-card">
+          <div class="card-header">
+            <h3 class="card-title">Active Discount Codes</h3>
+            <span class="card-tag">Checkout Promos</span>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Code</th>
+                  <th>Discount</th>
+                  <th>Min Order</th>
+                  <th>Dates</th>
+                  <th>Usage</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="discountsTableBody">
+                <!-- Rendered via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SECTION 5: CUSTOMERS ================= -->
+      <section id="tab-customers" class="content-tab">
+        <div class="section-header">
+          <div>
+            <h1 class="page-title">Customer Directory (CRM)</h1>
+            <p class="page-subtitle">Aggregated customer records, contact info, total spend, and order history</p>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="exportCustomersCsvBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-sm"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            <span>Export CSV</span>
+          </button>
+        </div>
+
+        <div class="card table-filter-bar">
+          <div class="search-input-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="search-icon"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="customerSearchInput" placeholder="Search by customer phone or name...">
+          </div>
+        </div>
+
+        <div class="card table-card">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Customer Name</th>
+                  <th>Phone Number</th>
+                  <th>City</th>
+                  <th>Total Orders</th>
+                  <th>Total Spent (PKR)</th>
+                  <th>Last Order</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="customersTableBody">
+                <!-- Rendered via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SECTION 6: INVENTORY ================= -->
+      <section id="tab-inventory" class="content-tab">
+        <div class="section-header">
+          <div>
+            <h1 class="page-title">Inventory & Stock Control</h1>
+            <p class="page-subtitle">Monitor stock levels, set low-stock thresholds, and log stock adjustments</p>
+          </div>
+        </div>
+
+        <div class="dashboard-split mb-4">
+          <!-- Threshold Setting Card -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Low Stock Threshold</h3>
+              <span class="card-tag">Warning Trigger</span>
+            </div>
+            <div class="threshold-form">
+              <label>Notify when product stock falls to or below:</label>
+              <div class="input-inline">
+                <input type="number" id="lowStockThresholdInput" min="1" max="100" value="3" class="form-control-sm">
+                <button class="btn btn-gold btn-sm" id="saveThresholdBtn">Save Threshold</button>
+              </div>
+              <small class="text-muted">Currently highlights items in the low stock warning list.</small>
+            </div>
+          </div>
+
+          <!-- Quick Stock Adjustment Card -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Quick Stock Adjustment</h3>
+              <span class="card-tag">With Audit Reason</span>
+            </div>
+            <form id="quickAdjustForm" class="threshold-form">
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label>Select Product:</label>
+                  <select id="adjustProductSelect" required class="form-control-sm"></select>
+                </div>
+                <div class="form-group">
+                  <label>Change (+ or -):</label>
+                  <input type="number" id="adjustChangeInput" required placeholder="+5 or -2" class="form-control-sm">
+                </div>
+              </div>
+              <div class="form-group mb-2">
+                <label>Reason for adjustment:</label>
+                <input type="text" id="adjustReasonInput" required placeholder="e.g. Workshop batch arrived, Damaged sample" class="form-control-sm">
+              </div>
+              <button type="submit" class="btn btn-gold btn-sm btn-block">Apply Stock Adjustment</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Stock Table -->
+        <div class="card table-card mb-4">
+          <div class="card-header">
+            <h3 class="card-title">Current Inventory Levels</h3>
+            <div class="inventory-filters">
+              <button class="chip active" data-invfilter="all">All Products</button>
+              <button class="chip" data-invfilter="low">Low Stock Only</button>
+              <button class="chip" data-invfilter="out">Out of Stock</button>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Category</th>
+                  <th>Current Stock</th>
+                  <th>Status</th>
+                  <th>Quick Action</th>
+                </tr>
+              </thead>
+              <tbody id="inventoryTableBody">
+                <!-- Rendered via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Inventory Audit Logs -->
+        <div class="card table-card">
+          <div class="card-header">
+            <h3 class="card-title">Inventory Audit Trail</h3>
+            <span class="card-tag">History</span>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Date & Time</th>
+                  <th>Product</th>
+                  <th>Stock Change</th>
+                  <th>Resulting Stock</th>
+                  <th>Reason</th>
+                </tr>
+              </thead>
+              <tbody id="inventoryLogsBody">
+                <!-- Rendered via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SECTION 7: SETTINGS ================= -->
+      <section id="tab-settings" class="content-tab">
+        <div class="section-header">
+          <div>
+            <h1 class="page-title">Store & Security Settings</h1>
+            <p class="page-subtitle">Configure shipping fees, payment gateways, brand details, and owner credentials</p>
+          </div>
+          <button class="btn btn-gold btn-sm" id="saveAllSettingsBtn">Save All Settings</button>
+        </div>
+
+        <div class="settings-grid">
+          <!-- Shipping Rules -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Shipping Rates</h3>
+            </div>
+            <div class="form-group">
+              <label>Standard Shipping Fee (PKR)</label>
+              <input type="number" id="settingShippingFee" value="150" class="form-control">
+            </div>
+            <div class="form-group">
+              <label>Free Shipping Minimum Amount (PKR)</label>
+              <input type="number" id="settingFreeShipping" value="1500" class="form-control">
+              <small class="text-muted">Orders at or above this amount automatically receive free delivery.</small>
+            </div>
+          </div>
+
+          <!-- Payment Methods -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Payment Methods</h3>
+            </div>
+            <div class="toggle-row">
+              <div>
+                <strong>Cash on Delivery (COD)</strong>
+                <p class="text-muted">Allow customers to pay cash upon package arrival</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="settingCod" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="toggle-row mt-3">
+              <div>
+                <strong>Bank Deposit / Transfer</strong>
+                <p class="text-muted">Show bank account info for direct IBAN / mobile transfer</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="settingBank" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div id="bankDetailsBox" class="mt-3">
+              <div class="form-group">
+                <label>Bank Name</label>
+                <input type="text" id="settingBankName" value="Meezan Bank">
+              </div>
+              <div class="form-group">
+                <label>Account Title</label>
+                <input type="text" id="settingAccountTitle" value="SK Aura Jewelry">
+              </div>
+              <div class="form-group">
+                <label>Account Number</label>
+                <input type="text" id="settingAccountNumber" value="0101-0203040506">
+              </div>
+              <div class="form-group">
+                <label>IBAN</label>
+                <input type="text" id="settingIban" value="PK00MEZN01010203040506">
+              </div>
+            </div>
+          </div>
+
+          <!-- Brand & Contact Details -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Brand & Social Links</h3>
+            </div>
+            <div class="form-group">
+              <label>Store Name</label>
+              <input type="text" id="settingStoreName" value="SK Aura Jewelry">
+            </div>
+            <div class="form-group">
+              <label>Hero Tagline</label>
+              <input type="text" id="settingTagline" value="Handcrafted Everyday Luxury & Anti-Tarnish Gold Jewellery">
+            </div>
+            <div class="form-group">
+              <label>WhatsApp Number (with country code)</label>
+              <input type="text" id="settingWhatsApp" value="+923001234567">
+            </div>
+            <div class="form-group">
+              <label>Instagram URL</label>
+              <input type="url" id="settingInstagram" value="https://instagram.com/skaura.jewelry">
+            </div>
+            <div class="form-group">
+              <label>About / Contact Story</label>
+              <textarea id="settingAbout" rows="3"></textarea>
+            </div>
+          </div>
+
+          <!-- Account Security -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Owner Security</h3>
+            </div>
+            <form id="accountSecurityForm">
+              <div class="form-group">
+                <label>Owner Email</label>
+                <input type="email" id="settingEmail" required>
+              </div>
+
+              <div class="toggle-row mb-3">
+                <div>
+                  <strong>Two-Step Verification (2FA)</strong>
+                  <p class="text-muted">Require email verification code on every login</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="setting2FA">
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <hr class="divider">
+              <h4 class="subhead">Change Password</h4>
+
+              <div class="form-group">
+                <label>Current Password</label>
+                <input type="password" id="currentPassword" placeholder="••••••••">
+              </div>
+              <div class="form-group">
+                <label>New Password</label>
+                <input type="password" id="newSettingPassword" placeholder="••••••••">
+              </div>
+
+              <button type="submit" class="btn btn-secondary btn-block">Update Account & Password</button>
+            </form>
+
+            <div class="danger-zone mt-4">
+              <button class="btn btn-danger btn-block" id="logoutAllBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-sm"><path d="M18.36 6.64a9 9 0 1 1-12.73 0M12 2v10"/></svg>
+                <span>Log Out of ALL Devices</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Data Backup -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Data Backup</h3>
+            </div>
+            <p class="text-muted">Download a complete, offline backup of your jewelry products, orders, and database.</p>
+            <div class="backup-btn-group mt-3">
+              <a href="/api/admin/orders/export" class="btn btn-secondary btn-block">Download Orders (CSV)</a>
+              <a href="/api/admin/customers/export" class="btn btn-secondary btn-block">Download Customers (CSV)</a>
+              <a href="/api/admin/backup/json" class="btn btn-secondary btn-block">Download Full Database (JSON)</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Mobile Navigation Bar -->
+    <nav class="mobile-bottom-nav">
+      <a href="#dashboard" class="mobile-nav-item active" data-tab="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <span>Dashboard</span>
+      </a>
+      <a href="#orders" class="mobile-nav-item" data-tab="orders">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span>Orders</span>
+        <span class="mobile-dot" id="mobileOrderDot" style="display: none;"></span>
+      </a>
+      <a href="#products" class="mobile-nav-item" data-tab="products">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/></svg>
+        <span>Products</span>
+      </a>
+      <a href="#inventory" class="mobile-nav-item" data-tab="inventory">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/></svg>
+        <span>Stock</span>
+      </a>
+      <a href="#settings" class="mobile-nav-item" data-tab="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/></svg>
+        <span>More</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- ================= MODALS CONTAINER ================= -->
+
+  <!-- 1. Order Detail Modal -->
+  <div id="orderDetailModal" class="modal-overlay" style="display: none;">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="orderModalId">Order #SKA-1001</h2>
+          <span class="modal-subtitle" id="orderModalDate">Placed on Nov 1, 2026</span>
+        </div>
+        <button class="modal-close" data-close="orderDetailModal">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Quick Action Top Bar -->
+        <div class="order-quick-actions">
+          <button class="btn btn-secondary btn-sm" id="btnCopyAddress">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-sm"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            <span>Copy Address</span>
+          </button>
+          <button class="btn btn-gold btn-sm" id="btnMsgWhatsapp">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-sm"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <span>WhatsApp Customer</span>
+          </button>
+          <button class="btn btn-secondary btn-sm" id="btnPrintPackingSlip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-sm"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+            <span>Print Invoice</span>
+          </button>
+        </div>
+
+        <div class="order-details-grid mt-3">
+          <!-- Customer Info -->
+          <div class="card p-3">
+            <h4 class="subhead mb-2">Customer Details</h4>
+            <p><strong>Name:</strong> <span id="modalCustomerName"></span></p>
+            <p><strong>Phone:</strong> <span id="modalCustomerPhone"></span></p>
+            <p><strong>City:</strong> <span id="modalCustomerCity"></span></p>
+            <p><strong>Address:</strong> <span id="modalCustomerAddress"></span></p>
+            <p><strong>Notes:</strong> <span id="modalCustomerNotes" class="text-muted">None</span></p>
+          </div>
+
+          <!-- Order Status & Courier Management -->
+          <div class="card p-3">
+            <h4 class="subhead mb-2">Fulfillment & Courier</h4>
+            <div class="form-group mb-2">
+              <label>Order Status (Live Update to Track Order Page):</label>
+              <select id="modalOrderStatusSelect" class="form-control-sm">
+                <option value="placed">Placed (New)</option>
+                <option value="confirmed">Confirmed</option>
+                <option value="shipped">Shipped</option>
+                <option value="delivered">Delivered</option>
+                <option value="cancelled">Cancelled (Stock Restored)</option>
+                <option value="returned">Returned (Stock Restored)</option>
+              </select>
+            </div>
+
+            <div class="form-grid-2 mb-2">
+              <div class="form-group">
+                <label>Courier Name:</label>
+                <select id="modalCourierSelect" class="form-control-sm">
+                  <option value="">None / Pending</option>
+                  <option value="TCS">TCS</option>
+                  <option value="Leopards">Leopards Courier</option>
+                  <option value="PostEx">PostEx</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Tracking Number:</label>
+                <input type="text" id="modalTrackingNumber" placeholder="e.g. TCS-12345678" class="form-control-sm">
+              </div>
+            </div>
+
+            <div class="form-group mb-2">
+              <label>Payment Status:</label>
+              <select id="modalPaymentStatusSelect" class="form-control-sm">
+                <option value="unpaid">Unpaid</option>
+                <option value="receipt_received">Receipt Received (Bank)</option>
+                <option value="paid">Paid</option>
+              </select>
+            </div>
+
+            <button class="btn btn-gold btn-block btn-sm" id="btnSaveOrderFulfillment">Update Order</button>
+          </div>
+        </div>
+
+        <!-- Items Table -->
+        <h4 class="subhead mt-4 mb-2">Items Ordered</h4>
+        <div class="table-responsive">
+          <table class="simple-table">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Price Paid</th>
+                <th>Cost Price</th>
+                <th>Qty</th>
+                <th>Total</th>
+                <th>Profit</th>
+              </tr>
+            </thead>
+            <tbody id="modalOrderItemsBody">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Totals Summary -->
+        <div class="order-summary-box mt-3">
+          <div class="summary-line"><span>Subtotal:</span><span id="modalSubtotal">Rs 0</span></div>
+          <div class="summary-line text-success"><span>Discount (<span id="modalDiscountCode">-</span>):</span><span id="modalDiscount">-Rs 0</span></div>
+          <div class="summary-line"><span>Shipping:</span><span id="modalShipping">Rs 0</span></div>
+          <div class="summary-line total-line"><span>Total Charged:</span><span id="modalTotal" class="text-gold">Rs 0</span></div>
+          <div class="summary-line profit-line"><span>Calculated Profit:</span><span id="modalOrderProfit" class="text-success">Rs 0</span></div>
+        </div>
+
+        <!-- Tracking Timeline -->
+        <h4 class="subhead mt-4 mb-2">Order History Timeline</h4>
+        <div id="modalOrderTimeline" class="order-timeline">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Add / Edit Product Modal -->
+  <div id="productModal" class="modal-overlay" style="display: none;">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="productModalTitle">Add New Product</h2>
+          <span class="modal-subtitle">New products start as Draft until you press Publish</span>
+        </div>
+        <button class="modal-close" data-close="productModal">&times;</button>
+      </div>
+
+      <form id="productForm" class="modal-body">
+        <input type="hidden" id="editProductId">
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>Product Name *</label>
+            <input type="text" id="prodName" required placeholder="e.g. Celestial Bloom Pendant Necklace">
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <select id="prodCategory">
+              <option value="Bracelets">Bracelets</option>
+              <option value="Rings">Rings</option>
+              <option value="Necklaces">Necklaces</option>
+              <option value="Earrings">Earrings</option>
+              <option value="Sets">Jewelry Sets</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="prodDesc" rows="3" placeholder="Jewelry craftsmanship, 18k gold plating, anti-tarnish, hypoallergenic..."></textarea>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>Colour / Plating</label>
+            <input type="text" id="prodColour" value="18K Gold" placeholder="18K Gold / Silver">
+          </div>
+          <div class="form-group">
+            <label>Stock Quantity *</label>
+            <input type="number" id="prodStock" min="0" required value="10">
+          </div>
+        </div>
+
+        <!-- Price Section with Live Profit & Mistake Guards -->
+        <div class="pricing-card card p-3 mb-3">
+          <h4 class="subhead mb-2">Pricing & Profitability (PKR)</h4>
+          <div class="form-grid-3">
+            <div class="form-group">
+              <label>Selling Price (PKR) *</label>
+              <input type="number" id="prodSellingPrice" required placeholder="599" min="0">
+              <small class="text-muted">Standard range: Rs 400 - Rs 800</small>
+            </div>
+            <div class="form-group">
+              <label>Old Price (Optional, for Sale)</label>
+              <input type="number" id="prodOldPrice" placeholder="750" min="0">
+              <small class="text-muted">Shows crossed-out on site</small>
+            </div>
+            <div class="form-group">
+              <label>Cost Price (Private to Owner) *</label>
+              <input type="number" id="prodCostPrice" required placeholder="250" min="0">
+              <small class="text-muted">Hidden from customers</small>
+            </div>
+          </div>
+
+          <!-- Live Profit Preview -->
+          <div class="live-profit-indicator" id="liveProfitBox">
+            <div class="profit-metric">
+              <span>Profit per Item:</span>
+              <strong id="liveUnitProfit" class="text-success">Rs 0</strong>
+            </div>
+            <div class="profit-metric">
+              <span>Margin:</span>
+              <strong id="liveMarginPercent" class="text-gold">0%</strong>
+            </div>
+          </div>
+
+          <div id="priceWarningAlert" class="auth-alert warning-alert mt-2" style="display: none;"></div>
+        </div>
+
+        <!-- TWO Image Uploads with 4:5 Portrait Ratio -->
+        <div class="card p-3 mb-3">
+          <div class="label-row mb-2">
+            <div>
+              <h4 class="subhead">Product Images (4:5 Portrait Ratio)</h4>
+              <p class="text-muted">Image 1 = Main Flat-Lay (Catalog Grid) | Image 2 = On-Wrist / On-Model (Swipe Gallery)</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="swapImagesBtn">⇄ Swap Photos</button>
+          </div>
+
+          <div class="form-grid-2">
+            <!-- Image 1 -->
+            <div class="image-uploader-box">
+              <span class="uploader-title">Photo 1: Main Flat-Lay</span>
+              <div class="image-preview-frame" id="previewFrame1">
+                <img id="imgPreview1" src="/uploads/products/bracelet-flatlay.jpg" alt="Preview 1">
+              </div>
+              <input type="file" id="fileInput1" accept="image/jpeg,image/png,image/webp" style="display: none;">
+              <button type="button" class="btn btn-secondary btn-sm btn-block mt-2" onclick="document.getElementById('fileInput1').click()">Choose Flat-Lay</button>
+              <input type="hidden" id="prodImage1" value="/uploads/products/bracelet-flatlay.jpg">
+            </div>
+
+            <!-- Image 2 -->
+            <div class="image-uploader-box">
+              <span class="uploader-title">Photo 2: On-Wrist / Model</span>
+              <div class="image-preview-frame" id="previewFrame2">
+                <img id="imgPreview2" src="/uploads/products/bracelet-wrist.jpg" alt="Preview 2">
+              </div>
+              <input type="file" id="fileInput2" accept="image/jpeg,image/png,image/webp" style="display: none;">
+              <button type="button" class="btn btn-secondary btn-sm btn-block mt-2" onclick="document.getElementById('fileInput2').click()">Choose On-Wrist</button>
+              <input type="hidden" id="prodImage2" value="/uploads/products/bracelet-wrist.jpg">
+            </div>
+          </div>
+          <small class="text-muted mt-2 d-block">Automatic client-side compression and 4:5 portrait crop is applied to ensure rapid mobile loading.</small>
+        </div>
+
+        <!-- Status & Visibility Toggles -->
+        <div class="toggle-group-row mb-3">
+          <div class="toggle-card">
+            <div>
+              <strong>Published on Store</strong>
+              <p class="text-muted">If off, saved as Draft</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="prodPublishSwitch">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-card">
+            <div>
+              <strong>Mark as Sold Out</strong>
+              <p class="text-muted">Shows Sold Out badge</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="prodSoldOutSwitch">
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close="productModal">Cancel</button>
+          <button type="submit" class="btn btn-gold btn-lg" id="saveProductSubmitBtn">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. Bulk Price Change Modal -->
+  <div id="bulkPriceModal" class="modal-overlay" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title">Bulk Price Change</h2>
+        <button class="modal-close" data-close="bulkPriceModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="text-muted">Quickly adjust prices across all published jewelry pieces with a live preview before saving.</p>
+
+        <div class="form-grid-2 my-3">
+          <div class="form-group">
+            <label>Adjustment Type:</label>
+            <select id="bulkType">
+              <option value="amount">Fixed Amount (+/- PKR)</option>
+              <option value="percent">Percentage (+/- %)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Value:</label>
+            <input type="number" id="bulkValue" placeholder="+50 or -10%" value="50">
+          </div>
+        </div>
+
+        <button class="btn btn-secondary btn-block btn-sm mb-3" id="previewBulkBtn">Preview Changes</button>
+
+        <div class="table-responsive max-h-300">
+          <table class="simple-table" id="bulkPreviewTable">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Current</th>
+                <th>New Price</th>
+                <th>Cost</th>
+              </tr>
+            </thead>
+            <tbody id="bulkPreviewBody">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="modal-footer mt-3">
+          <button type="button" class="btn btn-secondary" data-close="bulkPriceModal">Cancel</button>
+          <button type="button" class="btn btn-gold" id="applyBulkBtn">Apply & Save All</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Add Expense Modal -->
+  <div id="expenseModal" class="modal-overlay" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title">Add Manual Expense</h2>
+        <button class="modal-close" data-close="expenseModal">&times;</button>
+      </div>
+      <form id="expenseForm" class="modal-body">
+        <div class="form-group">
+          <label>Expense Date</label>
+          <input type="date" id="expDate" required>
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <select id="expCategory">
+            <option value="Packaging">Packaging (Boxes, velvet pouches, ribbons)</option>
+            <option value="Ad Spend">Ad Spend (Meta Instagram/Facebook, TikTok)</option>
+            <option value="Courier Charges">Courier Flyer / Booking Charges</option>
+            <option value="Inventory Cost">Workshop / Plating Batch Cost</option>
+            <option value="Other">Other Operating Expense</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Amount (PKR) *</label>
+          <input type="number" id="expAmount" required min="1" placeholder="1500">
+        </div>
+        <div class="form-group">
+          <label>Note / Description</label>
+          <input type="text" id="expNote" placeholder="e.g. 100x Luxury gold foil shipping boxes">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close="expenseModal">Cancel</button>
+          <button type="submit" class="btn btn-gold">Save Expense</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 5. Create Discount Code Modal -->
+  <div id="couponModal" class="modal-overlay" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="couponModalTitle">Create Discount Code</h2>
+        <button class="modal-close" data-close="couponModal">&times;</button>
+      </div>
+      <form id="couponForm" class="modal-body">
+        <input type="hidden" id="couponId">
+        <div class="form-group">
+          <label>Coupon Code *</label>
+          <input type="text" id="discCode" required placeholder="e.g. AURA15" style="text-transform: uppercase;">
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>Type</label>
+            <select id="discType">
+              <option value="percent">Percentage (%)</option>
+              <option value="fixed">Fixed Amount (PKR)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Discount Value *</label>
+            <input type="number" id="discValue" required min="1" placeholder="10 or 150">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Minimum Order Amount (PKR)</label>
+          <input type="number" id="discMinOrder" placeholder="1000" min="0">
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>Start Date (Optional)</label>
+            <input type="date" id="discStart">
+          </div>
+          <div class="form-group">
+            <label>End Date (Optional)</label>
+            <input type="date" id="discEnd">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Usage Limit (Max Total Redemptions)</label>
+          <input type="number" id="discLimit" placeholder="100" min="1">
+        </div>
+        <div class="form-check">
+          <input type="checkbox" id="discActive" checked>
+          <label for="discActive">Active & usable at checkout</label>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close="couponModal">Cancel</button>
+          <button type="submit" class="btn btn-gold">Save Discount</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 6. Customer History Drawer Modal -->
+  <div id="customerModal" class="modal-overlay" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="custModalName">Customer History</h2>
+          <span class="modal-subtitle" id="custModalPhone">0300-1234567</span>
+        </div>
+        <button class="modal-close" data-close="customerModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="cust-stats-box mb-3">
+          <div><span>Total Orders:</span> <strong id="custTotalOrders">0</strong></div>
+          <div><span>Total Spent:</span> <strong id="custTotalSpent" class="text-gold">Rs 0</strong></div>
+        </div>
+        <h4 class="subhead mb-2">Orders List</h4>
+        <div class="table-responsive">
+          <table class="simple-table">
+            <thead>
+              <tr>
+                <th>Order #</th>
+                <th>Date</th>
+                <th>Total</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="custOrdersBody">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Audio Chime for New Incoming Orders -->
+  <audio id="orderNotificationAudio" preload="auto">
+    <!-- Web Audio synthesizer will be used for reliable bell chime -->
+  </audio>
+
+  <!-- Notification Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="/admin/admin.js"></script>
+</body>
+</html>
