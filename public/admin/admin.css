@@ -386,6 +386,26 @@ body.admin-body {
   white-space: nowrap;
 }
 
+.btn svg {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  min-height: 20px;
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.icon-sm, .w-5 {
+  width: 20px !important;
+  min-width: 20px !important;
+}
+
+.icon-sm, .h-5 {
+  height: 20px !important;
+  min-height: 20px !important;
+}
+
 .btn-lg {
   padding: 14px 24px;
   font-size: 15px;

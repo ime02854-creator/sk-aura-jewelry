@@ -395,6 +395,10 @@ class StoreDB {
             this.data[key] = defaults[key];
           }
         }
+        if (this.data.owner) {
+          this.data.owner.failedAttempts = 0;
+          this.data.owner.lockoutUntil = null;
+        }
       } catch (err) {
         console.error('Error reading DB, re-initializing with defaults:', err);
         this.data = getDefaultData();

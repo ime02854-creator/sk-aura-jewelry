@@ -135,8 +135,8 @@ function setupAuthForms() {
   loginForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     loginError.style.display = 'none';
-    const email = document.getElementById('loginEmail').value;
-    const password = document.getElementById('loginPassword').value;
+    const email = (document.getElementById('loginEmail').value || '').trim();
+    const password = (document.getElementById('loginPassword').value || '').trim();
     const rememberMe = document.getElementById('rememberMe').checked;
 
     try {
