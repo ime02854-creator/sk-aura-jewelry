@@ -1043,13 +1043,14 @@
       <div class="modal-header">
         <div>
           <h2 class="modal-title" id="productModalTitle">Add New Product</h2>
-          <span class="modal-subtitle">New products start as Draft until you press Publish</span>
+          <span class="modal-subtitle">Fill in product details & 4:5 photos — toggle Publish off to save as Draft</span>
         </div>
         <button class="modal-close" data-close="productModal">&times;</button>
       </div>
 
-      <form id="productForm" class="modal-body">
+      <form id="productForm" class="modal-body" novalidate>
         <input type="hidden" id="editProductId">
+        <div id="productFormError" class="auth-alert error-alert mb-3" style="display: none;"></div>
 
         <div class="form-grid-2">
           <div class="form-group">
@@ -1134,22 +1135,24 @@
             <!-- Image 1 -->
             <div class="image-uploader-box">
               <span class="uploader-title">Photo 1: Main Flat-Lay</span>
-              <div class="image-preview-frame" id="previewFrame1">
+              <label for="fileInput1" class="image-preview-frame" id="previewFrame1" style="cursor: pointer;" title="Click to choose Flat-Lay image">
                 <img id="imgPreview1" src="/uploads/products/bracelet-flatlay.jpg" alt="Preview 1">
-              </div>
-              <input type="file" id="fileInput1" accept="image/jpeg,image/png,image/webp" style="display: none;">
-              <button type="button" class="btn btn-secondary btn-sm btn-block mt-2" onclick="document.getElementById('fileInput1').click()">Choose Flat-Lay</button>
+              </label>
+              <input type="file" id="fileInput1" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none;">
+              <label for="fileInput1" class="btn btn-secondary btn-sm btn-block mt-2" id="btnChooseImg1" style="cursor:pointer;">Choose Flat-Lay</label>
+              <small id="uploadStatus1" class="text-muted" style="display:block;margin-top:4px;font-size:11px;"></small>
               <input type="hidden" id="prodImage1" value="/uploads/products/bracelet-flatlay.jpg">
             </div>
 
             <!-- Image 2 -->
             <div class="image-uploader-box">
               <span class="uploader-title">Photo 2: On-Wrist / Model</span>
-              <div class="image-preview-frame" id="previewFrame2">
+              <label for="fileInput2" class="image-preview-frame" id="previewFrame2" style="cursor: pointer;" title="Click to choose On-Wrist image">
                 <img id="imgPreview2" src="/uploads/products/bracelet-wrist.jpg" alt="Preview 2">
-              </div>
-              <input type="file" id="fileInput2" accept="image/jpeg,image/png,image/webp" style="display: none;">
-              <button type="button" class="btn btn-secondary btn-sm btn-block mt-2" onclick="document.getElementById('fileInput2').click()">Choose On-Wrist</button>
+              </label>
+              <input type="file" id="fileInput2" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none;">
+              <label for="fileInput2" class="btn btn-secondary btn-sm btn-block mt-2" id="btnChooseImg2" style="cursor:pointer;">Choose On-Wrist</label>
+              <small id="uploadStatus2" class="text-muted" style="display:block;margin-top:4px;font-size:11px;"></small>
               <input type="hidden" id="prodImage2" value="/uploads/products/bracelet-wrist.jpg">
             </div>
           </div>
@@ -1160,11 +1163,11 @@
         <div class="toggle-group-row mb-3">
           <div class="toggle-card">
             <div>
-              <strong>Published on Store</strong>
-              <p class="text-muted">If off, saved as Draft</p>
+              <strong>Publish Live on Store</strong>
+              <p class="text-muted">Turn on to show to customers immediately</p>
             </div>
             <label class="switch">
-              <input type="checkbox" id="prodPublishSwitch">
+              <input type="checkbox" id="prodPublishSwitch" checked>
               <span class="slider"></span>
             </label>
           </div>
@@ -1180,6 +1183,8 @@
             </label>
           </div>
         </div>
+
+        <div id="priceConfirmNotice" class="auth-alert warning-alert mb-3" style="display: none;"></div>
 
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" data-close="productModal">Cancel</button>

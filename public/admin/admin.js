@@ -82,6 +82,35 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
+// Auth token helper for environments where cookies are restricted (e.g., WebViews/iframes)
+const TOKEN_STORAGE_KEY = 'skaura_admin_token';
+function getStoredToken() {
+  try { return localStorage.getItem(TOKEN_STORAGE_KEY) || ''; } catch (_) { return ''; }
+}
+function setStoredToken(token) {
+  try {
+    if (token) localStorage.setItem(TOKEN_STORAGE_KEY, token);
+    else localStorage.removeItem(TOKEN_STORAGE_KEY);
+  } catch (_) {}
+}
+
+// Automatically attach Bearer token to /api/admin/* requests
+const originalFetch = window.fetch.bind(window);
+window.fetch = function(input, init = {}) {
+  const url = typeof input === 'string' ? input : (input && input.url) || '';
+  if (url.startsWith('/api/admin')) {
+    const token = getStoredToken();
+    if (token) {
+      const headers = new Headers(init.headers || {});
+      if (!headers.has('Authorization')) {
+        headers.set('Authorization', `Bearer ${token}`);
+      }
+      init = { ...init, headers };
+    }
+  }
+  return originalFetch(input, init);
+};
+
 // -------------------------------------------------------------
 // AUTHENTICATION & SESSION
 // -------------------------------------------------------------
@@ -98,6 +127,8 @@ async function checkAuth() {
         startOrderPolling();
         return;
       }
+    } else if (res.status === 401) {
+      setStoredToken('');
     }
   } catch (e) {
     console.error('Auth check error:', e);
@@ -164,6 +195,9 @@ function setupAuthForms() {
         return;
       }
 
+      if (data.token) {
+        setStoredToken(data.token);
+      }
       currentOwner = data.owner;
       document.getElementById('sidebarOwnerEmail').textContent = currentOwner.email;
       showToast('Welcome back, Owner!', 'gold');
@@ -197,6 +231,9 @@ function setupAuthForms() {
         return;
       }
 
+      if (data.token) {
+        setStoredToken(data.token);
+      }
       showToast('2FA Verified Successfully', 'gold');
       showDashboardApp();
       loadAllData();
@@ -277,6 +314,7 @@ function setupAuthForms() {
   document.getElementById('logoutBtn').addEventListener('click', async () => {
     if (confirm('Log out of Owner Dashboard?')) {
       await fetch('/api/admin/auth/logout', { method: 'POST' });
+      setStoredToken('');
       showAuthView();
     }
   });
@@ -284,6 +322,7 @@ function setupAuthForms() {
   document.getElementById('logoutAllBtn').addEventListener('click', async () => {
     if (confirm('Log out of all devices and active sessions?')) {
       await fetch('/api/admin/auth/logout-all', { method: 'POST' });
+      setStoredToken('');
       alert('All devices logged out. Please log in again.');
       showAuthView();
     }
@@ -929,19 +968,61 @@ function printInvoice() {
 // -------------------------------------------------------------
 // SECTION 3: PRODUCTS & 4:5 PORTRAIT IMAGE CROP/COMPRESS
 // -------------------------------------------------------------
+let pendingImageUploads = 0;
+let priceGuardConfirmedKey = null;
+
+function updateProductSaveButtonState() {
+  const submitBtn = document.getElementById('saveProductSubmitBtn');
+  if (!submitBtn) return;
+  if (pendingImageUploads > 0) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Uploading Photo...';
+  } else {
+    submitBtn.disabled = false;
+    submitBtn.textContent = priceGuardConfirmedKey ? 'Confirm & Save Product' : 'Save Product';
+  }
+}
+
+function showProductFormError(msg) {
+  const errBox = document.getElementById('productFormError');
+  if (!errBox) return;
+  if (msg) {
+    errBox.textContent = msg;
+    errBox.style.display = 'block';
+    const formEl = document.getElementById('productForm');
+    if (formEl) formEl.scrollTop = 0;
+  } else {
+    errBox.textContent = '';
+    errBox.style.display = 'none';
+  }
+}
+
+function resetPriceGuardConfirmation() {
+  priceGuardConfirmedKey = null;
+  const notice = document.getElementById('priceConfirmNotice');
+  if (notice) notice.style.display = 'none';
+  updateProductSaveButtonState();
+}
+
 function setupProductsSection() {
   // Add Product Button
   document.getElementById('addProductBtn').addEventListener('click', () => {
     document.getElementById('productForm').reset();
     document.getElementById('editProductId').value = '';
     document.getElementById('productModalTitle').textContent = 'Add New Product';
-    document.getElementById('prodPublishSwitch').checked = false; // New products start as DRAFT
+    document.getElementById('prodPublishSwitch').checked = true; // Published live by default (toggle off for Draft)
     document.getElementById('prodSoldOutSwitch').checked = false;
     document.getElementById('imgPreview1').src = '/uploads/products/bracelet-flatlay.jpg';
     document.getElementById('imgPreview2').src = '/uploads/products/bracelet-wrist.jpg';
     document.getElementById('prodImage1').value = '/uploads/products/bracelet-flatlay.jpg';
     document.getElementById('prodImage2').value = '/uploads/products/bracelet-wrist.jpg';
+    const st1 = document.getElementById('uploadStatus1');
+    const st2 = document.getElementById('uploadStatus2');
+    if (st1) st1.textContent = '';
+    if (st2) st2.textContent = '';
     document.getElementById('priceWarningAlert').style.display = 'none';
+    showProductFormError('');
+    resetPriceGuardConfirmation();
     calculateLiveProfit();
     document.getElementById('productModal').style.display = 'flex';
   });
@@ -954,7 +1035,10 @@ function setupProductsSection() {
 
   // Price inputs change -> live profit & warning check
   ['prodSellingPrice', 'prodCostPrice'].forEach(id => {
-    document.getElementById(id).addEventListener('input', calculateLiveProfit);
+    document.getElementById(id).addEventListener('input', () => {
+      resetPriceGuardConfirmation();
+      calculateLiveProfit();
+    });
   });
 
   // Swap Photos Button
@@ -972,65 +1056,127 @@ function setupProductsSection() {
   });
 
   // Setup Client-side 4:5 Crop & Upload Listeners
-  setupImageCropper('fileInput1', 'imgPreview1', 'prodImage1');
-  setupImageCropper('fileInput2', 'imgPreview2', 'prodImage2');
+  setupImageCropper('fileInput1', 'imgPreview1', 'prodImage1', 'uploadStatus1');
+  setupImageCropper('fileInput2', 'imgPreview2', 'prodImage2', 'uploadStatus2');
 
   // Product Form Save
   document.getElementById('productForm').addEventListener('submit', async (e) => {
     e.preventDefault();
-    const id = document.getElementById('editProductId').value;
-    const sellingPrice = Number(document.getElementById('prodSellingPrice').value);
-    const costPrice = Number(document.getElementById('prodCostPrice').value);
+    showProductFormError('');
 
-    // Mistake Guard 1: Selling price outside Rs 400 - Rs 800
-    if (sellingPrice < 400 || sellingPrice > 800) {
-      const proceed = confirm(`⚠️ TYPING-MISTAKE GUARD:\nSelling price of Rs ${sellingPrice} is outside the standard range of Rs 400 to Rs 800.\n\nAre you sure you want to save this price?`);
-      if (!proceed) return;
+    if (pendingImageUploads > 0) {
+      showProductFormError('Please wait for the photo upload to finish before saving.');
+      return;
     }
 
-    // Mistake Guard 2: Selling price below cost price
+    const id = document.getElementById('editProductId').value;
+    const name = (document.getElementById('prodName').value || '').trim();
+    const rawSelling = document.getElementById('prodSellingPrice').value;
+    const rawCost = document.getElementById('prodCostPrice').value;
+    const rawStock = document.getElementById('prodStock').value;
+    const rawOldPrice = document.getElementById('prodOldPrice').value;
+
+    if (!name) {
+      showProductFormError('Please enter a Product Name.');
+      document.getElementById('prodName').focus();
+      return;
+    }
+
+    const sellingPrice = Number(rawSelling);
+    const costPrice = Number(rawCost);
+    const stockVal = Number(rawStock);
+
+    if (rawSelling === '' || Number.isNaN(sellingPrice) || sellingPrice < 0) {
+      showProductFormError('Please enter a valid Selling Price (PKR).');
+      document.getElementById('prodSellingPrice').focus();
+      return;
+    }
+
+    if (rawCost === '' || Number.isNaN(costPrice) || costPrice < 0) {
+      showProductFormError('Please enter a valid Cost Price (PKR).');
+      document.getElementById('prodCostPrice').focus();
+      return;
+    }
+
+    if (rawStock === '' || Number.isNaN(stockVal) || stockVal < 0) {
+      showProductFormError('Please enter a valid Stock Quantity (0 or higher).');
+      document.getElementById('prodStock').focus();
+      return;
+    }
+
+    // Non-blocking inline Price & Loss Guard (avoids blocked browser confirm() dialogs)
+    const guardWarnings = [];
+    if (sellingPrice < 400 || sellingPrice > 800) {
+      guardWarnings.push(`Selling price Rs ${sellingPrice} is outside standard Rs 400–800 range.`);
+    }
     if (sellingPrice < costPrice) {
-      const proceedCost = confirm(`⚠️ LOSS WARNING:\nSelling price (Rs ${sellingPrice}) is BELOW cost price (Rs ${costPrice})!\n\nAre you sure you want to sell at a loss?`);
-      if (!proceedCost) return;
+      guardWarnings.push(`Selling price (Rs ${sellingPrice}) is BELOW cost price (Rs ${costPrice}) — selling at a loss!`);
+    }
+
+    const guardKey = `${sellingPrice}:${costPrice}`;
+    if (guardWarnings.length > 0 && priceGuardConfirmedKey !== guardKey) {
+      priceGuardConfirmedKey = guardKey;
+      const notice = document.getElementById('priceConfirmNotice');
+      if (notice) {
+        notice.innerHTML = `<strong>⚠️ Price Check:</strong> ${guardWarnings.join(' ')}<br>Click <strong>"Confirm & Save Product"</strong> below to save anyway.`;
+        notice.style.display = 'block';
+      }
+      updateProductSaveButtonState();
+      return;
     }
 
     const payload = {
-      name: document.getElementById('prodName').value,
+      name,
       category: document.getElementById('prodCategory').value,
       description: document.getElementById('prodDesc').value,
       colour: document.getElementById('prodColour').value,
       selling_price: sellingPrice,
-      old_price: document.getElementById('prodOldPrice').value ? Number(document.getElementById('prodOldPrice').value) : null,
+      old_price: rawOldPrice && Number(rawOldPrice) > 0 ? Number(rawOldPrice) : null,
       cost_price: costPrice,
-      stock: Number(document.getElementById('prodStock').value),
+      stock: stockVal,
       image_1: document.getElementById('prodImage1').value,
       image_2: document.getElementById('prodImage2').value,
       status: document.getElementById('prodPublishSwitch').checked ? 'published' : 'draft',
       is_sold_out: document.getElementById('prodSoldOutSwitch').checked
     };
 
-    let res;
-    if (id) {
-      res = await fetch(`/api/admin/products/${id}`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-    } else {
-      res = await fetch('/api/admin/products', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-    }
+    const submitBtn = document.getElementById('saveProductSubmitBtn');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Saving...';
 
-    if (res.ok) {
-      document.getElementById('productModal').style.display = 'none';
-      showToast(id ? 'Product updated successfully!' : 'New product created as DRAFT!', 'gold');
-      loadProducts();
-    } else {
-      const err = await res.json();
-      alert(err.error || 'Failed to save product');
+    try {
+      const res = await fetch(id ? `/api/admin/products/${id}` : '/api/admin/products', {
+        method: id ? 'PUT' : 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      const data = await res.json().catch(() => ({}));
+
+      if (res.ok) {
+        document.getElementById('productModal').style.display = 'none';
+        resetPriceGuardConfirmation();
+        const statusMsg = payload.status === 'published'
+          ? (id ? 'Product updated & live on store!' : 'New product added & published on store!')
+          : (id ? 'Product updated (Saved as Draft).' : 'Product saved as Draft! Click Publish in the table to show on store.');
+        showToast(statusMsg, 'gold');
+        loadProducts();
+        loadInventory();
+        loadStats();
+      } else {
+        if (res.status === 401) {
+          setStoredToken('');
+          showProductFormError('Your owner session expired. Please log in again.');
+          showAuthView();
+        } else {
+          showProductFormError(data.error || `Failed to save product (Status ${res.status})`);
+        }
+      }
+    } catch (err) {
+      console.error('Save product error:', err);
+      showProductFormError('Network error while saving product. Please check if the server is running.');
+    } finally {
+      updateProductSaveButtonState();
     }
   });
 
@@ -1081,19 +1227,101 @@ function setupProductsSection() {
 }
 
 // Client-side automatic 4:5 portrait crop & canvas compressor
-function setupImageCropper(fileInputId, previewImgId, hiddenInputId) {
+function setupImageCropper(fileInputId, previewImgId, hiddenInputId, statusElId) {
   const input = document.getElementById(fileInputId);
+  if (!input) return;
+
   input.addEventListener('change', async (e) => {
     const file = e.target.files[0];
     if (!file) return;
 
+    const statusEl = statusElId ? document.getElementById(statusElId) : null;
+    if (statusEl) {
+      statusEl.textContent = 'Cropping & uploading...';
+      statusEl.className = 'text-gold';
+    }
+
+    pendingImageUploads++;
+    updateProductSaveButtonState();
+
+    const finishUpload = () => {
+      pendingImageUploads = Math.max(0, pendingImageUploads - 1);
+      updateProductSaveButtonState();
+      input.value = '';
+    };
+
+    const uploadBlob = async (blob, filename) => {
+      if (!blob) {
+        if (statusEl) {
+          statusEl.textContent = 'Could not process image.';
+          statusEl.className = 'text-danger';
+        }
+        showProductFormError('Could not process selected image file. Try a JPG or PNG image.');
+        finishUpload();
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append('image', blob, filename);
+
+      try {
+        const uploadRes = await fetch('/api/admin/upload', {
+          method: 'POST',
+          body: formData
+        });
+        const data = await uploadRes.json().catch(() => ({}));
+        if (uploadRes.ok && data.url) {
+          document.getElementById(hiddenInputId).value = data.url;
+          document.getElementById(previewImgId).src = data.url;
+          if (statusEl) {
+            statusEl.textContent = 'Uploaded ✓';
+            statusEl.className = 'text-success';
+          }
+          showToast('Photo cropped to 4:5 portrait & uploaded!', 'gold');
+        } else {
+          const msg = data.error || `Upload failed (Status ${uploadRes.status})`;
+          if (statusEl) {
+            statusEl.textContent = msg;
+            statusEl.className = 'text-danger';
+          }
+          showProductFormError(msg);
+          showToast(msg, 'error');
+        }
+      } catch (err) {
+        console.error('Image upload failed', err);
+        if (statusEl) {
+          statusEl.textContent = 'Upload network error.';
+          statusEl.className = 'text-danger';
+        }
+        showProductFormError('Image upload failed due to a network error. Please try again.');
+      } finally {
+        finishUpload();
+      }
+    };
+
     // Use HTML5 Canvas to crop to exact 4:5 portrait ratio (800x1000)
     const reader = new FileReader();
+    reader.onerror = () => {
+      if (statusEl) {
+        statusEl.textContent = 'Failed to read file.';
+        statusEl.className = 'text-danger';
+      }
+      showProductFormError('Could not read the selected image file.');
+      finishUpload();
+    };
     reader.onload = (event) => {
       const img = new Image();
-      img.onload = async () => {
-        const targetW = 800;
-        const targetH = 1000;
+      img.onerror = () => {
+        if (statusEl) {
+          statusEl.textContent = 'Unsupported image format.';
+          statusEl.className = 'text-danger';
+        }
+        showProductFormError('Unsupported image format. Please choose a JPG, PNG, or WebP photo.');
+        finishUpload();
+      };
+      img.onload = () => {
+        const targetW = 600;
+        const targetH = 750;
         const canvas = document.createElement('canvas');
         canvas.width = targetW;
         canvas.height = targetH;
@@ -1114,26 +1342,16 @@ function setupImageCropper(fileInputId, previewImgId, hiddenInputId) {
 
         ctx.drawImage(img, sx, sy, sWidth, sHeight, 0, 0, targetW, targetH);
 
-        canvas.toBlob(async (blob) => {
-          const formData = new FormData();
-          formData.append('image', blob, 'cropped_4_5.webp');
-
-          try {
-            const uploadRes = await fetch('/api/admin/upload', {
-              method: 'POST',
-              body: formData
-            });
-            const data = await uploadRes.json();
-            if (data.url) {
-              document.getElementById(hiddenInputId).value = data.url;
-              document.getElementById(previewImgId).src = data.url;
-              showToast('Photo cropped to 4:5 portrait & uploaded!', 'gold');
-            }
-          } catch (err) {
-            console.error('Image upload failed', err);
-            alert('Upload error. Please try again.');
+        canvas.toBlob((blob) => {
+          if (blob) {
+            uploadBlob(blob, 'cropped_4_5.webp');
+          } else {
+            // Fallback to JPEG if browser lacks WebP toBlob support
+            canvas.toBlob((jpgBlob) => {
+              uploadBlob(jpgBlob, 'cropped_4_5.jpg');
+            }, 'image/jpeg', 0.82);
           }
-        }, 'image/webp', 0.88);
+        }, 'image/webp', 0.82);
       };
       img.src = event.target.result;
     };
@@ -1224,6 +1442,9 @@ function renderProducts() {
         </td>
         <td>
           <div class="action-btn-row">
+            <button class="btn ${p.status === 'published' ? 'btn-secondary' : 'btn-gold'} btn-sm" onclick="toggleProductStatus('${p.id}', '${p.status === 'published' ? 'draft' : 'published'}')">
+              ${p.status === 'published' ? 'Unpublish' : 'Publish'}
+            </button>
             <button class="btn btn-secondary btn-sm" onclick="openEditProduct('${p.id}')">Edit</button>
             <button class="btn btn-danger btn-sm" onclick="deleteProduct('${p.id}')">Delete</button>
           </div>
@@ -1260,6 +1481,18 @@ window.quickSaveStock = async function(id) {
   }
 };
 
+window.toggleProductStatus = async function(id, nextStatus) {
+  const res = await fetch(`/api/admin/products/${id}/quick-edit`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ status: nextStatus })
+  });
+  if (res.ok) {
+    showToast(nextStatus === 'published' ? 'Product is now LIVE on the store!' : 'Product moved to Draft.', 'gold');
+    loadProducts();
+  }
+};
+
 window.openEditProduct = function(id) {
   const prod = cachedProducts.find(p => p.id === id);
   if (!prod) return;
@@ -1281,7 +1514,13 @@ window.openEditProduct = function(id) {
   document.getElementById('prodImage2').value = prod.image_2;
   document.getElementById('imgPreview1').src = prod.image_1;
   document.getElementById('imgPreview2').src = prod.image_2;
+  const st1 = document.getElementById('uploadStatus1');
+  const st2 = document.getElementById('uploadStatus2');
+  if (st1) st1.textContent = '';
+  if (st2) st2.textContent = '';
 
+  showProductFormError('');
+  resetPriceGuardConfirmation();
   calculateLiveProfit();
   document.getElementById('productModal').style.display = 'flex';
 };

@@ -4,7 +4,7 @@ const cookieParser = require('cookie-parser');
 const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
-const { db, hashPassword, verifyPassword, generateToken } = require('./data/db');
+const { db, hashPassword, verifyPassword, generateToken, createSignedSessionToken } = require('./data/db');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -30,14 +30,16 @@ try {
   console.warn('Could not create upload directory:', e.message);
 }
 
-// Multer storage for image uploads (supports JPG, PNG, WebP)
-const storage = multer.diskStorage({
-  destination: (req, file, cb) => cb(null, uploadDir),
-  filename: (req, file, cb) => {
-    const ext = path.extname(file.originalname).toLowerCase() || '.jpg';
-    cb(null, `prod_${Date.now()}_${Math.random().toString(36).substring(2, 7)}${ext}`);
-  }
-});
+// Multer storage: memoryStorage on Vercel serverless (so uploads work across containers), diskStorage locally
+const storage = process.env.VERCEL
+  ? multer.memoryStorage()
+  : multer.diskStorage({
+      destination: (req, file, cb) => cb(null, uploadDir),
+      filename: (req, file, cb) => {
+        const ext = path.extname(file.originalname).toLowerCase() || '.jpg';
+        cb(null, `prod_${Date.now()}_${Math.random().toString(36).substring(2, 7)}${ext}`);
+      }
+    });
 
 const upload = multer({
   storage,
@@ -52,7 +54,10 @@ const upload = multer({
   }
 });
 
-// Serve static frontend files
+// Serve uploaded product images from /tmp when running on Vercel, and static frontend files
+if (process.env.VERCEL) {
+  app.use('/uploads/products', express.static(uploadDir));
+}
 app.use(express.static(path.join(__dirname, 'public')));
 
 // Admin Authentication Middleware
@@ -299,9 +304,9 @@ app.post('/api/admin/auth/login', (req, res) => {
     });
   }
 
-  // Generate 30-day session token (phone friendly)
-  const token = generateToken();
+  // Generate 30-day stateless HMAC-signed session token (works on local & Vercel serverless)
   const duration = 30 * 24 * 60 * 60 * 1000; // 30 days
+  const token = createSignedSessionToken(owner.email, duration);
   const expiresAt = Date.now() + duration;
 
   db.addSession({
@@ -316,6 +321,7 @@ app.post('/api/admin/auth/login', (req, res) => {
   res.cookie('skaura_session', token, {
     httpOnly: true,
     sameSite: 'lax',
+    secure: Boolean(process.env.VERCEL),
     maxAge: duration,
     path: '/'
   });
@@ -343,8 +349,8 @@ app.post('/api/admin/auth/verify-2fa', (req, res) => {
   // Clear 2FA code
   db.updateOwner({ twoFactorCode: null, twoFactorExpires: null });
 
-  const token = generateToken();
   const duration = 30 * 24 * 60 * 60 * 1000; // 30 days
+  const token = createSignedSessionToken(owner.email, duration);
   db.addSession({
     token,
     createdAt: Date.now(),
@@ -356,6 +362,7 @@ app.post('/api/admin/auth/verify-2fa', (req, res) => {
   res.cookie('skaura_session', token, {
     httpOnly: true,
     sameSite: 'lax',
+    secure: Boolean(process.env.VERCEL),
     maxAge: duration,
     path: '/'
   });
@@ -686,12 +693,22 @@ app.delete('/api/admin/products/:id', requireAdmin, (req, res) => {
 });
 
 // POST /api/admin/upload - Handle image uploads
-app.post('/api/admin/upload', requireAdmin, upload.single('image'), (req, res) => {
-  if (!req.file) {
-    return res.status(400).json({ error: 'No image file uploaded.' });
-  }
-  const imageUrl = `/uploads/products/${req.file.filename}`;
-  res.json({ success: true, url: imageUrl });
+app.post('/api/admin/upload', requireAdmin, (req, res) => {
+  upload.single('image')(req, res, (err) => {
+    if (err) {
+      return res.status(400).json({ error: err.message || 'Image upload failed.' });
+    }
+    if (!req.file) {
+      return res.status(400).json({ error: 'No image file uploaded.' });
+    }
+    if (process.env.VERCEL && req.file.buffer) {
+      const mime = req.file.mimetype || 'image/webp';
+      const dataUrl = `data:${mime};base64,${req.file.buffer.toString('base64')}`;
+      return res.json({ success: true, url: dataUrl });
+    }
+    const imageUrl = `/uploads/products/${req.file.filename}`;
+    res.json({ success: true, url: imageUrl });
+  });
 });
 
 // Offers & Discounts endpoints

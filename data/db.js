@@ -25,6 +25,46 @@ function generateToken() {
   return crypto.randomBytes(32).toString('hex');
 }
 
+function getSessionSecret() {
+  if (process.env.SESSION_SECRET) return process.env.SESSION_SECRET;
+  const email = (process.env.OWNER_EMAIL || 'owner@skaura.com').toLowerCase().trim();
+  const pass = process.env.OWNER_PASSWORD || 'admin123456';
+  return crypto.createHash('sha256').update(`skaura_hmac_${email}_${pass}`).digest('hex');
+}
+
+function createSignedSessionToken(email, durationMs) {
+  const now = Date.now();
+  const payload = {
+    email: (email || 'owner@skaura.com').toLowerCase().trim(),
+    iat: now,
+    exp: now + durationMs,
+    jti: crypto.randomBytes(8).toString('hex')
+  };
+  const payloadB64 = Buffer.from(JSON.stringify(payload), 'utf8').toString('base64url');
+  const sig = crypto.createHmac('sha256', getSessionSecret()).update(payloadB64).digest('base64url');
+  return `${payloadB64}.${sig}`;
+}
+
+function verifySignedSessionToken(token) {
+  if (!token || typeof token !== 'string' || !token.includes('.')) return null;
+  const parts = token.split('.');
+  if (parts.length !== 2) return null;
+  const [payloadB64, sig] = parts;
+  const expectedSig = crypto.createHmac('sha256', getSessionSecret()).update(payloadB64).digest('base64url');
+  const sigBuf = Buffer.from(sig);
+  const expBuf = Buffer.from(expectedSig);
+  if (sigBuf.length !== expBuf.length || !crypto.timingSafeEqual(sigBuf, expBuf)) {
+    return null;
+  }
+  try {
+    const payload = JSON.parse(Buffer.from(payloadB64, 'base64url').toString('utf8'));
+    if (!payload.exp || payload.exp <= Date.now()) return null;
+    return payload;
+  } catch (_) {
+    return null;
+  }
+}
+
 // Default initial state
 function getDefaultData() {
   const defaultSalt = crypto.randomBytes(16).toString('hex');
@@ -408,12 +448,21 @@ class StoreDB {
   }
 
   saveSync() {
+    const jsonStr = JSON.stringify(this.data, null, 2);
+    const tempPath = `${DB_PATH}.tmp`;
     try {
-      const tempPath = `${DB_PATH}.tmp`;
-      fs.writeFileSync(tempPath, JSON.stringify(this.data, null, 2), 'utf8');
+      fs.writeFileSync(tempPath, jsonStr, 'utf8');
       fs.renameSync(tempPath, DB_PATH);
     } catch (err) {
-      console.warn('saveSync warning (read-only environment):', err.message);
+      try {
+        if (fs.existsSync(tempPath)) fs.unlinkSync(tempPath);
+      } catch (_) {}
+      try {
+        // Fallback direct write on Windows if renameSync hits EPERM/EBUSY
+        fs.writeFileSync(DB_PATH, jsonStr, 'utf8');
+      } catch (writeErr) {
+        console.warn('saveSync warning (read-only environment):', writeErr.message);
+      }
     }
   }
 
@@ -440,7 +489,20 @@ class StoreDB {
     if (!token) return null;
     const now = Date.now();
     const session = (this.data.owner.sessions || []).find(s => s.token === token && s.expiresAt > now);
-    return session || null;
+    if (session) return session;
+
+    // Fallback to stateless HMAC token verification (essential for Vercel serverless instances)
+    const payload = verifySignedSessionToken(token);
+    if (!payload) return null;
+    const invalidBefore = this.data.owner.sessionsInvalidBefore || 0;
+    if (payload.iat < invalidBefore) return null;
+
+    return {
+      token,
+      createdAt: payload.iat,
+      expiresAt: payload.exp,
+      stateless: true
+    };
   }
 
   removeSession(token) {
@@ -450,6 +512,7 @@ class StoreDB {
 
   clearAllSessions() {
     this.data.owner.sessions = [];
+    this.data.owner.sessionsInvalidBefore = Date.now();
     this.saveSync();
   }
 
@@ -503,20 +566,22 @@ class StoreDB {
   createProduct(productData) {
     const id = `prod_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`;
     const maxSort = this.data.products.reduce((max, p) => Math.max(max, p.sort_order || 0), 0);
+    const stockNum = Math.max(0, Number(productData.stock) || 0);
+    const oldPriceNum = Number(productData.old_price);
     const newProduct = {
       id,
-      name: productData.name || 'Untitled Product',
-      description: productData.description || '',
-      colour: productData.colour || 'Gold',
-      category: productData.category || 'Jewelry',
-      selling_price: Number(productData.selling_price) || 0,
-      old_price: productData.old_price ? Number(productData.old_price) : null,
-      cost_price: Number(productData.cost_price) || 0,
-      stock: Number(productData.stock) || 0,
+      name: (productData.name || 'Untitled Product').trim(),
+      description: (productData.description || '').trim(),
+      colour: (productData.colour || '18K Gold').trim(),
+      category: productData.category || 'Bracelets',
+      selling_price: Math.max(0, Number(productData.selling_price) || 0),
+      old_price: oldPriceNum > 0 ? oldPriceNum : null,
+      cost_price: Math.max(0, Number(productData.cost_price) || 0),
+      stock: stockNum,
       image_1: productData.image_1 || '/uploads/products/bracelet-flatlay.jpg',
       image_2: productData.image_2 || productData.image_1 || '/uploads/products/bracelet-wrist.jpg',
-      is_sold_out: Boolean(productData.is_sold_out || Number(productData.stock) <= 0),
-      status: productData.status || 'draft', // New products start as DRAFT
+      is_sold_out: Boolean(productData.is_sold_out) || stockNum <= 0,
+      status: productData.status === 'published' ? 'published' : 'draft',
       is_archived: false,
       sort_order: maxSort + 1,
       sale_start: productData.sale_start || null,
@@ -1186,5 +1251,6 @@ module.exports = {
   db,
   hashPassword,
   verifyPassword,
-  generateToken
+  generateToken,
+  createSignedSessionToken
 };

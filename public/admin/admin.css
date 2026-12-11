@@ -1139,6 +1139,7 @@ input:checked + .slider:before {
 /* IMAGE UPLOADER (4:5 RATIO) */
 /* ------------------------------------------------------------- */
 .image-uploader-box {
+  position: relative;
   background: var(--bg-subtle);
   border: 1px dashed var(--border-dark);
   border-radius: var(--radius-sm);
